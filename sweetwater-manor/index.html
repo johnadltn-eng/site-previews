@@ -89,7 +89,6 @@
     }
     .hero h1 { font-size: 52px; margin-bottom: 12px; }
     .hero-sub { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 22px; color: var(--blue-deep); margin-bottom: 18px; }
-    .hero-owned { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-deep); margin: -8px 0 14px; }
     .hero-lead { font-size: 18px; color: var(--muted); margin-bottom: 26px; max-width: 620px; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
     .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--border); }
@@ -200,11 +199,10 @@
       .brand { font-size: 28px; }
       .hero { padding: 20px 0 36px; }
       .hero-grid { gap: 24px; }
-      .hero-photo { aspect-ratio: 642 / 1280; width: 64%; margin: 0 auto; }
-      .hero-photo img { object-fit: cover; object-position: center center; }
+      .hero-photo { aspect-ratio: 1 / 1; }
+      .hero-photo img { object-position: center 28%; }
       .hero h1 { font-size: 36px; }
       .hero-sub { font-size: 19px; }
-      .hero-owned { display: none; }
       .hero-lead { font-size: 17px; }
       .hero-ctas { display: none; }
       .hero-ctas .btn { width: 100%; }
@@ -263,8 +261,7 @@
         <div>
           <span class="eyebrow">Sweetwater Manor &middot; Tampa, FL</span>
           <h1>Tampa&rsquo;s Finest In Assisted Living</h1>
-          <p class="hero-sub">&ldquo;Only the best for our residents will do.&rdquo;</p>
-          <p class="hero-owned">Family Owned and Operated Since 1994</p>
+          <p class="hero-sub">Family Owned and Operated Since 1994</p>
           <p class="hero-lead">
             Our homes provide an intentionally intimate environment that focuses on personal care built on real relationships, so your loved ones feel comfortable, supported, and truly at home.
           </p>
