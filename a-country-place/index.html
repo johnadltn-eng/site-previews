@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>A Country Place Assisted Living Facility | Southern Charm on the Farm | Tampa, FL</title>
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* A Country Place brand palette, from tampaalf.com */
+    :root {
+      --olive: #657830;        /* top bar */
+      --olive-deep: #4f5f24;
+      --green: #7a913a;        /* buttons */
+      --green-light: #92b041;  /* button hover / accents */
+      --teal: #0c7faa;         /* accent band */
+      --teal-deep: #0a6a8f;
+      --ink: #2f3326;
+      --muted: #565b4a;
+      --bg: #faf9f4;           /* clean light neutral */
+      --bg-alt: #f1f3e8;
+      --card: #ffffff;
+      --border: #e2e4d6;
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(47, 51, 38, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Source Sans Pro', 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 17px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; line-height: 1.18; color: var(--olive-deep); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    .topbar { background: var(--olive); color: #fff; font-size: 14.5px; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 0; }
+    .topbar span, .topbar a { white-space: nowrap; }
+    .topbar-right { display: flex; gap: 22px; }
+    .topbar a:hover { text-decoration: underline; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0; }
+    .logo img { height: 64px; width: auto; }
+    nav { display: flex; gap: 26px; font-weight: 600; font-size: 16px; color: var(--ink); }
+    nav a:hover { color: var(--teal); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-phone { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 18px; color: var(--olive-deep); white-space: nowrap; }
+    .nav-phone:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 6px; font-weight: 700; font-size: 15px;
+      letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+      cursor: pointer; border: 2px solid transparent; font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-primary:hover { background: var(--green-light); border-color: var(--green-light); }
+    .btn-outline { background: #fff; color: var(--olive-deep); border-color: var(--green); }
+    .btn-outline:hover { background: var(--bg-alt); }
+    .btn-white { background: #fff; color: var(--teal-deep); border-color: #fff; }
+    .btn-ghost-white { background: transparent; color: #fff; border-color: #fff; }
+    .btn-lg { padding: 15px 28px; font-size: 16px; }
+
+    /* Hero */
+    .hero { background: linear-gradient(180deg, #ffffff 0%, var(--bg-alt) 100%); padding: 56px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal-deep); background: #e3f1f7; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 58px; line-height: 1.05; margin-bottom: 6px; }
+    .hero .sub { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; color: var(--olive); margin-bottom: 8px; }
+    .hero .charm { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 24px; color: var(--teal); margin-bottom: 18px; }
+    .hero p.lead { font-size: 19px; color: var(--muted); max-width: 540px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-photo { position: relative; }
+    .hero-copy .hero-photo { display: none; }
+    .hero-photo img {
+      width: 100%; aspect-ratio: 1100 / 613; object-fit: cover; object-position: center;
+      border-radius: var(--radius); box-shadow: var(--shadow); border: 6px solid #fff;
+    }
+    .hero-badge {
+      position: absolute; left: 22px; bottom: -18px; background: var(--olive); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; box-shadow: var(--shadow);
+    }
+
+    /* Teal band */
+    .band { background: var(--teal); color: #fff; padding: 22px 0; margin-top: 18px; }
+    .band-inner { display: flex; justify-content: center; align-items: center; gap: 14px 40px; flex-wrap: wrap; text-align: center; }
+    .band .since { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; }
+    .band ul { list-style: none; display: flex; gap: 12px 28px; flex-wrap: wrap; justify-content: center; font-weight: 600; font-size: 16.5px; }
+    .band li::before { content: "\2713"; margin-right: 7px; color: #d8efb0; font-weight: 700; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 42px; }
+    .section-head .kicker { font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+    .section-head h2 { font-size: 40px; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 18px; }
+
+    .why { background: var(--bg); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .why-card { background: var(--card); border: 1px solid var(--border); border-top: 5px solid var(--green-light); border-radius: var(--radius); padding: 28px 26px; }
+    .why-card h3 { font-size: 26px; margin-bottom: 10px; }
+    .why-card p { color: var(--muted); }
+
+    .services { background: var(--bg-alt); }
+    .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .svc-card { background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .svc-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .svc-body { padding: 20px 20px 24px; }
+    .svc-body h3 { font-size: 23px; margin-bottom: 8px; }
+    .svc-body p { color: var(--muted); font-size: 16px; }
+
+    .amenities { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .amen-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+    .amen-wrap h2 { font-size: 38px; margin-bottom: 14px; }
+    .amen-wrap > div > p { color: var(--muted); margin-bottom: 18px; }
+    .amen-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .amen-list li { padding-left: 26px; position: relative; font-size: 16.5px; }
+    .amen-list li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .amen-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .amen-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+    .amen-photos img.tall { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+
+    .farm { background: var(--bg); }
+    .farm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .farm-item { position: relative; border-radius: 12px; overflow: hidden; }
+    .farm-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .farm-item figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; color: #fff; font-weight: 600; font-size: 15.5px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(30,36,18,0.78) 100%);
+    }
+    .farm-item.feature { grid-column: span 2; grid-row: span 2; }
+    .farm-item.feature img { aspect-ratio: auto; height: 100%; }
+
+    .reviews { background: var(--bg-alt); }
+    .rev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .rev-card { background: var(--card); border-radius: var(--radius); padding: 26px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; }
+    .stars { color: #e0a526; letter-spacing: 2px; font-size: 18px; }
+    .rev-card blockquote { font-size: 17.5px; color: var(--ink); }
+    .rev-who { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .rev-who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+    .rev-who strong { display: block; font-size: 16.5px; }
+    .rev-who span { font-size: 14px; color: var(--muted); }
+    .rev-foot { text-align: center; margin-top: 26px; color: var(--muted); font-weight: 600; }
+
+    /* Tour */
+    .tour { background: var(--olive); color: #fff; }
+    .tour-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+    .tour h2 { color: #fff; font-size: 42px; margin-bottom: 14px; }
+    .tour .tour-lead { font-size: 18.5px; color: #f1f4e6; margin-bottom: 24px; }
+    .tour-info { list-style: none; display: grid; gap: 12px; font-size: 17.5px; }
+    .tour-info li strong { display: block; font-size: 13.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #d8efb0; }
+    .tour-info a:hover { text-decoration: underline; }
+    .tour-photo { margin-top: 26px; }
+    .tour-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 4px solid rgba(255,255,255,0.35); }
+    .form-card { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .form-card h3 { font-size: 26px; margin-bottom: 4px; }
+    .form-card .form-sub { color: var(--muted); margin-bottom: 18px; font-size: 16px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border: 1.5px solid #cfd3c0; border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-card .btn { width: 100%; margin-top: 4px; }
+    .form-note { font-size: 13.5px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .confirm { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: var(--bg-alt); color: var(--olive-deep); font-weight: 600; text-align: center; }
+    .confirm.show { display: block; }
+
+    footer { background: #2f3a1c; color: #e9ecd9; padding: 44px 0 26px; font-size: 16px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+    footer h4 { font-family: 'Playfair Display', Georgia, serif; color: #fff; font-size: 20px; margin-bottom: 10px; }
+    .footer-logo { background: #fff; display: inline-block; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; }
+    .footer-logo img { height: 62px; width: auto; }
+    footer a:hover { text-decoration: underline; }
+    .preview-footnote { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13.5px; color: #c3c9ad; text-align: center; }
+
+    .mobile-sticky { display: none; }
+    .call-icon { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .amen-wrap, .tour-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16.5px; padding-bottom: 76px; }
+      .container { padding: 0 18px; }
+      .topbar { font-size: 13px; }
+      .topbar-inner { justify-content: center; padding: 6px 0; }
+      .topbar-addr { display: none; }
+      .topbar-right { gap: 14px; justify-content: center; width: 100%; }
+      .nav-inner { padding: 8px 0; }
+      .logo img { height: 52px; }
+      .nav-phone span { display: none; }
+      .nav-actions .btn { display: none; }
+      .call-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+        background: var(--bg-alt); color: var(--olive-deep); font-size: 20px; border: 1.5px solid var(--border);
+      }
+
+      .hero { padding: 26px 0 34px; }
+      .hero-grid { display: flex; flex-direction: column; gap: 0; }
+      .hero-copy { display: contents; }
+      .eyebrow { order: 1; align-self: flex-start; font-size: 12.5px; margin-bottom: 12px; }
+      .hero h1 { order: 2; font-size: 40px; }
+      .hero .sub { order: 3; font-size: 22px; }
+      .hero .charm { order: 4; font-size: 20px; margin-bottom: 16px; }
+      .hero-copy .hero-photo { display: block; order: 5; width: 100%; margin-bottom: 26px; }
+      .hero-photo-desktop { display: none; }
+      .hero-photo img { aspect-ratio: 1100 / 613; border-width: 4px; border-radius: 14px; }
+      .hero-badge { left: 14px; bottom: -14px; font-size: 13.5px; padding: 7px 13px; }
+      .hero p.lead { order: 6; font-size: 17px; margin: 8px 0 18px; }
+      .hero-ctas { order: 7; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+      .hero-ctas .btn { padding: 14px 8px; font-size: 14.5px; }
+
+      .band { margin-top: 14px; padding: 18px 0; }
+      .band .since { font-size: 22px; }
+      .band ul { font-size: 15.5px; gap: 6px 18px; }
+
+      section { padding: 52px 0; }
+      .section-head { margin-bottom: 28px; }
+      .section-head h2 { font-size: 31px; }
+      .section-head p { font-size: 16.5px; }
+      .svc-grid { grid-template-columns: 1fr; gap: 16px; }
+      .svc-card { flex-direction: row; }
+      .svc-card img { width: 38%; aspect-ratio: auto; }
+      .svc-body { padding: 14px 16px; width: 62%; }
+      .svc-body h3 { font-size: 21px; }
+      .svc-body p { font-size: 15px; }
+      .amen-wrap h2 { font-size: 30px; }
+      .amen-list { grid-template-columns: 1fr; }
+      .farm-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .farm-item figcaption { font-size: 13.5px; padding: 20px 9px 7px; }
+      .farm-item.feature img { aspect-ratio: auto; }
+      .rev-grid { grid-template-columns: 1fr; gap: 16px; }
+      .rev-card { padding: 20px; }
+      .tour h2 { font-size: 32px; }
+      .form-card { padding: 22px 18px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,0.97); border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 20px rgba(47, 51, 38, 0.10);
+      }
+      .mobile-sticky .btn { padding: 13px 6px; font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-addr">10515 Memorial Highway, Tampa, FL 33615</span>
+      <div class="topbar-right">
+        <span>Hours: Sun - Sat, 9:00 am - 9:00 pm</span>
+        <a href="mailto:info@tampaalf.com">info@tampaalf.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="A Country Place Assisted Living Facility"><img src="assets/logo.png" alt="A Country Place Assisted Living Facility logo" /></a>
+      <nav aria-label="Main">
+        <a href="#why">Why Us</a>
+        <a href="#services">Services</a>
+        <a href="#farm">Life on the Farm</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:8138910549" class="nav-phone"><span aria-hidden="true">&#9742;</span><span>(813) 891-0549</span></a>
+        <a href="tel:8138910549" class="call-icon" aria-label="Call (813) 891-0549">&#9742;</a>
+        <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Family owned &middot; Tampa, FL</span>
+          <h1>A Country Place</h1>
+          <div class="sub">Assisted Living Facility</div>
+          <div class="charm">Southern Charm on the Farm</div>
+          <div class="hero-photo">
+            <img src="assets/hero-caregiver-resident.jpg" alt="A caregiver assisting a smiling resident at A Country Place" width="1100" height="613" />
+            <div class="hero-badge">Since 1993</div>
+          </div>
+          <p class="lead">A family-owned, 24-bed home on a farm with orchards, a large nature preserve and lots of animals, with Farm-to-Table family style dining.</p>
+          <div class="hero-ctas">
+            <a href="#book-tour" class="btn btn-primary btn-lg">Schedule a Tour</a>
+            <a href="tel:8138910549" class="btn btn-outline btn-lg">Call (813) 891-0549</a>
+          </div>
+        </div>
+        <div class="hero-photo hero-photo-desktop">
+          <img src="assets/hero-caregiver-resident.jpg" alt="A caregiver assisting a smiling resident at A Country Place" width="1100" height="613" />
+          <div class="hero-badge">Since 1993</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="container band-inner">
+        <div class="since">Our Family Taking Care of Yours Since 1993</div>
+        <ul>
+          <li>Licensed Nurse on duty full time</li>
+          <li>Private &amp; semi-private rooms</li>
+          <li>Medicaid &amp; VA accepted</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Why Choose A Country Home</div>
+          <h2>Location, Care and Price</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>Location</h3>
+            <p>Southern Charm on the Farm means acres of wooded preserve, wetlands and orchards with Farm-to-Table family style dining.</p>
+          </div>
+          <div class="why-card">
+            <h3>Care</h3>
+            <p>High staffing levels, a Licensed Nurse available full time, and a nationally credentialed Dementia Care staff are just some of the ways our standard of care exceeds industry standards.</p>
+          </div>
+          <div class="why-card">
+            <h3>Price</h3>
+            <p>As a family-owned business we understand that care can be expensive and we will work hard to fit within your budget. We are credentialed with several area Medicaid Insurance Companies. We work well with the VA and price our care based on your loved one's Level of Care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">A Few of Our Services and Amenities</div>
+          <h2>Care that fits your family</h2>
+        </div>
+        <div class="svc-grid">
+          <article class="svc-card">
+            <img src="assets/living-room-fireplace.jpg" alt="Living room fireplace at A Country Place" />
+            <div class="svc-body">
+              <h3>Assisted Living</h3>
+              <p>We have created a compassionate environment that fosters independence. We have Supervised Assistance with prompting when needed, fun activities and great Farm-to-Table food.</p>
+            </div>
+          </article>
+          <article class="svc-card">
+            <img src="assets/back-yard-deck.jpg" alt="Back yard deck at A Country Place" />
+            <div class="svc-body">
+              <h3>Memory Care</h3>
+              <p>There are over 100 forms of Dementia. Having a caring and supportive staff that understands Dementia treatment is essential.</p>
+            </div>
+          </article>
+          <article class="svc-card">
+            <img src="assets/goats-lucy-and-billy.jpg" alt="Two of our Myotonic Goats, Lucy and Billy, at A Country Place" />
+            <div class="svc-body">
+              <h3>DayCare</h3>
+              <p>Daycare allows you to maintain your independence, while still allowing you access to great care, planned meals to fit your diet, and fun activities.</p>
+            </div>
+          </article>
+          <article class="svc-card">
+            <img src="assets/resident-bedroom.jpg" alt="Resident bedroom at A Country Place" />
+            <div class="svc-body">
+              <h3>Respite Care</h3>
+              <p>Because everyone needs a break, we offer overnight Respite Care. This service allows the family to deal with unexpected events while still providing a short term solution that is both rewarding and comforting.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="amenities">
+      <div class="container amen-wrap">
+        <div>
+          <div class="section-head" style="text-align:left; margin:0 0 0;">
+            <div class="kicker">A small, family-owned home</div>
+          </div>
+          <h2>Home-like rooms and everyday comforts</h2>
+          <p>As a 24 bed facility, we offer the level of detail and communication found in smaller facilities, while still being able to offer the unique activities and staffing of a large facility.</p>
+          <ul class="amen-list">
+            <li>Private and Semi-Private Bedrooms available</li>
+            <li>Care available from on-site Licensed Nurse</li>
+            <li>Three meals a day plus snacks</li>
+            <li>Daily Room Housekeeping</li>
+            <li>Scheduled Laundry service</li>
+            <li>Assistance with Transportation</li>
+            <li>Regularly Scheduled Podiatry and Hair Dresser</li>
+            <li>Pastoral care</li>
+          </ul>
+        </div>
+        <div class="amen-photos">
+          <img class="tall" src="assets/front-yard-fountain.jpg" alt="Front yard fountain at A Country Place" />
+          <img src="assets/resident-bedroom.jpg" alt="Resident rooms come furnished or you can bring your own furnishings" />
+          <img src="assets/kitchen.jpg" alt="Kitchen at A Country Place" />
+        </div>
+      </div>
+    </section>
+
+    <section class="farm" id="farm">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Southern Charm on the Farm</div>
+          <h2>Life on the farm</h2>
+          <p>We are a farm, with orchards, a large nature preserve and lots of animals for entertainment.</p>
+        </div>
+        <div class="farm-grid">
+          <figure class="farm-item feature">
+            <img src="assets/front-door.jpg" alt="A Country Place Assisted Living Facility front door" />
+            <figcaption>Our front door</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/goats-play-area.jpg" alt="Goats in their play area at A Country Place" />
+            <figcaption>Goats in their play area</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/chicken.jpg" alt="Egg Production Supervisor, a chicken at A Country Place" />
+            <figcaption>Our Egg Production Supervisor</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/courtyard-fountain.jpg" alt="Courtyard with fountain at A Country Place" />
+            <figcaption>The courtyard</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/daily-eggs.jpg" alt="Some of our daily Easter eggs at A Country Place" />
+            <figcaption>Some of our daily eggs</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/peach-trees.jpg" alt="Florida peach trees at A Country Place" />
+            <figcaption>Florida peach trees</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/nature-preserve.jpg" alt="Nature preserve behind A Country Place" />
+            <figcaption>The nature preserve out back</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/garden-peppers.jpg" alt="Fresh green peppers on the grounds at A Country Place" />
+            <figcaption>Fresh from the garden</figcaption>
+          </figure>
+          <figure class="farm-item">
+            <img src="assets/front-of-property.jpg" alt="Outside of the building at A Country Place" />
+            <figcaption>Front of the property</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Google Reviews</div>
+          <h2>A Word From Kind Hearts</h2>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-card">
+            <blockquote>&ldquo;This facility is a family owned and operated business that actually cares about their seniors. I searched high and low for a place for my father to call home. After meeting the staff and seeing the place we knew it was the place for my father.&rdquo;</blockquote>
+            <div class="rev-who">
+              <img src="assets/review-ken-wagenbrenner.png" alt="Photo of Ken Wagenbrenner, Google Review" />
+              <div><strong>Ken Wagenbrenner</strong><span>Google Review</span></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <blockquote>&ldquo;Feel's Like Home! Professional, Attentive and Caring! We required a place for our mother who has moderate to advanced Alzheimer's 2 years ago.&rdquo;</blockquote>
+            <div class="rev-who">
+              <img src="assets/review-stanley-adwell.png" alt="Photo of Stanley Adwell, Google Review" />
+              <div><strong>Stanley Adwell</strong><span>Google Review</span></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <blockquote>&ldquo;Love this place for my mom. It has a family atmosphere. I have complete trust and am very happy with the staff.&rdquo;</blockquote>
+            <div class="rev-who">
+              <img src="assets/review-lawanda-madrid.png" alt="Photo of LaWanda Madrid, Google Review" />
+              <div><strong>LaWanda Madrid</strong><span>Google Review</span></div>
+            </div>
+          </div>
+          <div class="rev-card">
+            <blockquote>&ldquo;My Mom has been at a Country Place since May (6 months). I pop in for visits multiple times a week and the place is always clean and Mom is well taken care of.&rdquo;</blockquote>
+            <div class="rev-who">
+              <img src="assets/review-kat-white.png" alt="Kat White, Google Review" />
+              <div><strong>Kat White</strong><span>Google Review</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour" id="book-tour">
+      <div class="container tour-grid">
+        <div>
+          <h2>Schedule a Tour</h2>
+          <p class="tour-lead">There is no substitute for stopping by in person for a tour. Tell us a little about your family and we'll get back to you to set up a visit.</p>
+          <ul class="tour-info">
+            <li><strong>Call</strong><a href="tel:8138910549">(813) 891-0549</a></li>
+            <li><strong>Email</strong><a href="mailto:info@tampaalf.com">info@tampaalf.com</a></li>
+            <li><strong>Visit</strong>10515 Memorial Highway, Tampa, FL 33615</li>
+            <li><strong>Hours</strong>Sun - Sat, 9:00 am - 9:00 pm</li>
+          </ul>
+          <div class="tour-photo">
+            <img src="assets/front-of-property.jpg" alt="Outside of the building at A Country Place Assisted Living Facility" />
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Request a Tour</h3>
+          <p class="form-sub">Pick a day that works for you and we'll follow up.</p>
+          <form id="tourForm">
+            <div class="field-row">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field-row">
+              <div class="field">
+                <label for="care">I'm looking for</label>
+                <select id="care" name="care">
+                  <option>Assisted Living</option>
+                  <option>Memory Care</option>
+                  <option>DayCare</option>
+                  <option>Respite Care</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field"><label for="date">Preferred tour day</label><input id="date" name="date" type="date" /></div>
+            </div>
+            <div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" name="msg"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg">Schedule a Tour</button>
+            <p class="form-note">Prefer to talk? Call <a href="tel:8138910549" style="color:var(--teal-deep); font-weight:700;">(813) 891-0549</a></p>
+            <div class="confirm" id="confirmBox">Thanks! This is a preview form. On the live site, this request would go straight to A Country Place.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="assets/logo.png" alt="A Country Place Assisted Living Facility logo" /></div>
+          <p>Southern Charm on the Farm. Our Family Taking Care of Yours Since 1993.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            <a href="tel:8138910549">(813) 891-0549</a><br />
+            <a href="mailto:info@tampaalf.com">info@tampaalf.com</a><br />
+            10515 Memorial Highway, Tampa, FL 33615
+          </p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p>Sun - Sat, 9:00 am - 9:00 pm</p>
+        </div>
+      </div>
+      <div class="preview-footnote">Homepage preview prepared for A Country Place Assisted Living Facility using their own photos and publicly listed details from tampaalf.com.</div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:8138910549" class="btn btn-outline">Call (813) 891-0549</a>
+    <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+  </div>
+
+  <script>
+    document.getElementById('tourForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('confirmBox').classList.add('show');
+    });
+  </script>
+</body>
+</html>
