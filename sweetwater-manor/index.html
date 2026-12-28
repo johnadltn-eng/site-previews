@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Sweetwater Manor | Assisted Living Facility in Tampa, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playball&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Sweetwater Manor brand palette, pulled from sweetwatermanor.com computed styles */
+    :root {
+      --blue: #6a9bb9;        /* buttons: The Care We Provide, Schedule a Tour, Learn More */
+      --blue-hover: #74a2be;  /* button hover */
+      --blue-deep: #497c9c;   /* footer background */
+      --blue-shadow: #5087aa; /* button shadow */
+      --dark: #131516;        /* dark header bar */
+      --ink: #333333;         /* body text */
+      --heading: #262626;     /* h1 */
+      --h2: #3b3b3b;          /* h2 */
+      --white: #ffffff;
+      --bg-alt: #f3f7f9;      /* light tint of brand blue */
+      --blue-tint: #e6eef3;
+      --border: #dde6eb;
+      --muted: #555555;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(19, 21, 22, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--white); color: var(--ink);
+      font-size: 17px; line-height: 1.65; font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; line-height: 1.2; }
+    h1 { color: var(--heading); }
+    h2 { color: var(--h2); }
+    h3 { color: var(--h2); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .utility-bar { background: var(--dark); color: #ffffff; font-size: 14.5px; padding: 8px 0; }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .utility-links { display: flex; gap: 22px; align-items: center; }
+    .utility-note, .utility-links a { white-space: nowrap; }
+    .utility-links a:hover { color: var(--blue-hover); }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 20px; }
+    .brand { font-family: 'Playball', cursive; font-size: 34px; color: var(--blue-deep); line-height: 1; white-space: nowrap; }
+    nav { display: flex; align-items: center; gap: 26px; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    nav a:hover { color: var(--blue-deep); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 4px; font-weight: 700; font-size: 14px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; border: 2px solid transparent; font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+    .btn-outline { background: transparent; color: var(--blue-deep); border-color: var(--blue); }
+    .btn-outline:hover { background: var(--blue-tint); }
+    .btn-white { background: transparent; color: #ffffff; border-color: #ffffff; }
+    .btn-lg { padding: 16px 30px; font-size: 15px; }
+
+    .hero { padding: 48px 0 60px; background: linear-gradient(90deg, var(--bg-alt) 58%, var(--white) 58%); }
+    .hero-grid { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 56px; align-items: center; }
+    .hero-photo {
+      position: relative; border-radius: 6px; overflow: hidden;
+      box-shadow: var(--shadow); aspect-ratio: 4 / 5; background: var(--bg-alt);
+      border: 6px solid #ffffff;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+    .hero-photo .photo-tag {
+      position: absolute; left: 16px; bottom: 16px; background: rgba(255,255,255,0.95);
+      color: var(--blue-deep); font-family: 'Playball', cursive; font-size: 22px;
+      padding: 6px 18px; border-radius: 4px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 14px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-deep); margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 52px; margin-bottom: 12px; }
+    .hero-sub { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 22px; color: var(--blue-deep); margin-bottom: 18px; }
+    .hero-lead { font-size: 18px; color: var(--muted); margin-bottom: 26px; max-width: 620px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .trust-item strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--heading); font-weight: 500; }
+    .trust-item span { font-size: 14px; color: var(--muted); }
+
+    section { padding: 72px 0; }
+    .section-alt { background: var(--bg-alt); }
+    .section-header { max-width: 760px; margin-bottom: 36px; }
+    .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-header h2 { font-size: 40px; margin-bottom: 10px; }
+    .section-header p { color: var(--muted); font-size: 18px; }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 16px rgba(19, 21, 22, 0.05); display: flex; flex-direction: column; }
+    .card .card-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .card .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 24px 26px 28px; }
+    .card h3 { font-size: 24px; margin-bottom: 8px; }
+    .card p { font-size: 15.5px; color: var(--muted); }
+
+    .homes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .home-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .home-card .home-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .home-card .home-img img { width: 100%; height: 100%; object-fit: cover; }
+    .home-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+    .home-tag { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-deep); background: var(--blue-tint); padding: 4px 11px; border-radius: 4px; margin-bottom: 8px; }
+    .home-card h3 { font-size: 26px; margin-bottom: 4px; }
+    .home-card address { font-style: normal; color: var(--ink); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .home-card p { font-size: 15.5px; color: var(--muted); }
+    .home-card .btn { align-self: flex-start; padding: 10px 18px; font-size: 13px; }
+
+    .amenity-list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 18px; margin-top: 30px; }
+    .amenity-list li { position: relative; padding-left: 24px; font-size: 15.5px; }
+    .amenity-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+
+    .story-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+    .story-photo { border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); border: 6px solid #ffffff; aspect-ratio: 4 / 5; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .story-copy h2 { font-size: 38px; margin-bottom: 16px; }
+    .story-copy p { color: var(--muted); margin-bottom: 14px; font-size: 17.5px; }
+    .story-callout { margin-top: 22px; padding: 20px 22px; background: var(--white); border-left: 4px solid var(--blue); border-radius: 6px; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; color: var(--h2); }
+
+    .testimonials { background: var(--blue-deep); color: #ffffff; }
+    .testimonials .section-header h2 { color: #ffffff; }
+    .testimonials .section-header p { color: rgba(255,255,255,0.9); }
+    .testimonials .eyebrow { color: #ffffff; }
+    .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .quote { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: var(--radius); padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .quote p { font-size: 16.5px; line-height: 1.7; }
+    .quote .who { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; }
+    .quote .mark { font-family: 'Playfair Display', Georgia, serif; font-size: 54px; line-height: 0.6; color: var(--blue-hover); }
+
+    .booking-wrap { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 40px; box-shadow: var(--shadow); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .booking-left h2 { font-size: 36px; margin-bottom: 12px; }
+    .booking-left p { color: var(--muted); margin-bottom: 20px; }
+    .booking-photo { border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 20px; }
+    .booking-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+    .step-list { list-style: none; display: grid; gap: 12px; margin-bottom: 20px; }
+    .step-list li { display: flex; gap: 12px; font-size: 15.5px; }
+    .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: #ffffff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .booking-call { font-size: 15.5px; color: var(--muted); }
+    .booking-call a { color: var(--blue-deep); font-weight: 700; }
+
+    .funnel-form { display: grid; gap: 20px; }
+    .field label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--heading); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn { font-family: inherit; font-size: 14.5px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--white); color: var(--ink); cursor: pointer; }
+    .pill-btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; font-weight: 700; }
+    select, input { width: 100%; font-family: inherit; font-size: 15.5px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 6px; background: var(--white); color: var(--ink); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .preview-confirm { display: none; padding: 14px 16px; background: var(--blue-tint); border-radius: 6px; font-size: 15px; color: var(--heading); }
+    .preview-confirm.show { display: block; }
+
+    footer { background: var(--dark); color: rgba(255,255,255,0.88); padding: 56px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 36px; }
+    footer h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: #ffffff; font-size: 20px; margin-bottom: 12px; }
+    footer .brand { color: #ffffff; display: inline-block; margin-bottom: 12px; }
+    footer ul { list-style: none; display: grid; gap: 8px; font-size: 15.5px; }
+    footer p { font-size: 15.5px; }
+    footer a:hover { color: var(--blue-hover); }
+    .preview-footnote { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; }
+
+    .mobile-sticky { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .booking-wrap, .story-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cards-3, .homes-grid, .quote-grid { grid-template-columns: 1fr 1fr; }
+      .amenity-list { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; }
+      .hero { background: var(--bg-alt); }
+      .story-photo { max-width: 420px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 78px; font-size: 16.5px; }
+      .container { padding: 0 18px; }
+      .utility-inner { justify-content: center; }
+      .utility-links a.email-link { display: none; }
+      .utility-bar { font-size: 12.5px; }
+      .utility-inner { gap: 8px; }
+      .utility-links { gap: 10px; }
+      .call-word { display: none; }
+      .utility-links a:nth-child(2) { display: none; }
+      .nav-inner { gap: 10px; }
+      header .container { padding: 0 14px; }
+      .nav-actions .btn-outline { display: none; }
+      .nav-actions .btn { padding: 9px 11px; font-size: 12px; white-space: nowrap; letter-spacing: 0.05em; }
+      .brand { font-size: 28px; }
+      .hero { padding: 20px 0 36px; }
+      .hero-grid { gap: 24px; }
+      .hero-photo { aspect-ratio: 1 / 1; }
+      .hero-photo img { object-position: center 28%; }
+      .hero h1 { font-size: 36px; }
+      .hero-sub { font-size: 19px; }
+      .hero-lead { font-size: 17px; }
+      .hero-ctas { display: none; }
+      .hero-ctas .btn { width: 100%; }
+      .trust-strip { grid-template-columns: 1fr; gap: 12px; }
+      .cards-3, .homes-grid, .quote-grid, .form-row, .amenity-list { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 24px 18px; }
+      section { padding: 46px 0; }
+      .section-header h2, .story-copy h2, .booking-left h2 { font-size: 30px; }
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        position: fixed; bottom: 0; left: 0; right: 0;
+        background: #ffffff; border-top: 1px solid var(--border);
+        padding: 10px 14px; z-index: 90; box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+      }
+      .mobile-sticky .btn { padding: 12px 8px; font-size: 13px; width: 100%; letter-spacing: 0.04em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-note">Family Owned and Operated Since 1994</div>
+      <div class="utility-links">
+        <a href="tel:8132949778"><span class="call-word">Call </span>(813) 294-9778</a>
+        <a href="tel:8135002739"><span class="call-word">Call </span>(813) 500-2739</a>
+        <a class="email-link" href="mailto:thesweetwatermanors@gmail.com">thesweetwatermanors@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">Sweetwater Manor</a>
+      <nav>
+        <a href="#story">About Us</a>
+        <a href="#homes">Our Homes</a>
+        <a href="#care">Our Services</a>
+        <a href="#families">Families</a>
+        <a href="#book-tour">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:8132949778" class="btn btn-outline">(813) 294-9778</a>
+        <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <figure class="hero-photo">
+          <img src="assets/frances-birthday.jpeg" alt="A resident smiling beside her birthday cake with a family member" />
+          <figcaption class="photo-tag">Truly at home</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Sweetwater Manor &middot; Tampa, FL</span>
+          <h1>Tampa&rsquo;s Finest In Assisted Living</h1>
+          <p class="hero-sub">Family Owned and Operated Since 1994</p>
+          <p class="hero-lead">
+            Our homes provide an intentionally intimate environment that focuses on personal care built on real relationships, so your loved ones feel comfortable, supported, and truly at home.
+          </p>
+          <div class="hero-ctas">
+            <a href="#book-tour" class="btn btn-primary btn-lg">Schedule a Tour</a>
+            <a href="tel:8132949778" class="btn btn-outline btn-lg">Call (813) 294-9778</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>3 Tampa Homes</strong><span>Town &lsquo;n&rsquo; Country/Carrollwood, Lutz &amp; Hyde Park</span></div>
+            <div class="trust-item"><strong>Family Owned</strong><span>Founded by Estelle Lopez and her son, Manuel Rodriguez</span></div>
+            <div class="trust-item"><strong>Small by Design</strong><span>Personalized attention and real relationships</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The Care We Provide</span>
+          <h2>Only The Best For Our Residents Will Do</h2>
+          <p>When the time comes to find the right home for a loved one, it can feel overwhelming. Families want to know that their loved ones are safe, cared for, and treated with dignity.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card">
+            <div class="card-img"><img src="assets/dining.jpg" alt="A resident smiling at the dining table" style="object-position:center 25%;" /></div>
+            <div class="card-body">
+              <h3>Dining</h3>
+              <p>A variety of nutritious dining choices in a family style dining setting. Our meals are prepared daily by our chefs who use only the freshest ingredients.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="assets/activities-1.jpeg" alt="Residents and a caregiver doing an activity together at a table" style="object-position:center 40%;" /></div>
+            <div class="card-body">
+              <h3>Exercise, Art &amp; Physical Therapy</h3>
+              <p>Weekly exercise programs from a professional, plus arts &amp; crafts programs. We believe a strong body is as important as a strong mind.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="assets/piano-playing.jpeg" alt="A resident playing piano with a caregiver beside her" style="object-position:center 30%;" /></div>
+            <div class="card-body">
+              <h3>Alzheimer and Dementia Care</h3>
+              <p>Our staff is trained to support residents living with Alzheimer&rsquo;s, memory loss or other forms of dementia, with each resident&rsquo;s independence, dignity and right to personal choices.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="amenity-list">
+          <li>Incontinency Care</li>
+          <li>Special diets by nutritionists</li>
+          <li>Hospice</li>
+          <li>Home health care services</li>
+          <li>On-call physician &amp; registered nurse</li>
+          <li>Personal care (hygiene)</li>
+          <li>Day Care programs</li>
+          <li>Respite Care (Short Term)</li>
+          <li>Holiday festivities with family</li>
+          <li>Beautician access</li>
+          <li>Daily cleaning &amp; laundry</li>
+          <li>Birthday celebrations</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="homes" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Homes</span>
+          <h2>Three Family Homes Across Tampa Bay</h2>
+          <p>Intentionally small homes, so every resident gets more personalized attention and feels like part of our family.</p>
+        </div>
+        <div class="homes-grid">
+          <div class="home-card">
+            <div class="home-img"><img src="assets/alexa-exterior.jpeg" alt="Exterior of The Alexa assisted living home" /></div>
+            <div class="home-body">
+              <div>
+                <span class="home-tag">Town &lsquo;n&rsquo; Country / Carrollwood</span>
+                <h3>The Alexa</h3>
+                <address>8615 Hulsey Road, Tampa, FL 33634</address>
+                <p>Founded in 1994, The Alexa is the matriarch of the Sweetwater Manor family. A lakeside retreat on more than an acre, with a tranquil country charm.</p>
+              </div>
+              <a href="#book-tour" class="btn btn-outline">Tour The Alexa</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/austin-exterior.jpg" alt="Exterior of The Austin House assisted living home" /></div>
+            <div class="home-body">
+              <div>
+                <span class="home-tag">North Tampa / Lutz</span>
+                <h3>The Austin</h3>
+                <address>1011 Van Dyke Road, Lutz, FL 33548</address>
+                <p>Our second home, founded in 1996. Stately antique furnishings and a Victorian charm make The Austin comforting and inviting.</p>
+              </div>
+              <a href="#book-tour" class="btn btn-outline">Tour The Austin</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/abigail-front-full.png" alt="Front of The Abigail assisted living home in Hyde Park" /></div>
+            <div class="home-body">
+              <div>
+                <span class="home-tag">Historic Hyde Park Village</span>
+                <h3>The Abigail</h3>
+                <address>320 S. Delaware Avenue, Tampa, FL</address>
+                <p>The newest and grandest of our three homes, with ornate furnishings, lavish decor and an antique charm.</p>
+              </div>
+              <a href="#book-tour" class="btn btn-outline">Tour The Abigail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story-grid">
+        <div class="story-photo">
+          <img src="assets/estelle.jpg" alt="Estelle Lopez, founder of Sweet Water Manor" />
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">Our Story</span>
+          <h2>A Family Approach To Care For Over 30 Years</h2>
+          <p>Sweet Water Manor began with something simple, a daughter who wanted better care for her parents. Our founder, Estelle Lopez, saw firsthand how difficult it was to find a place that truly felt like home. When nothing met her standards, she made the decision to create something better.</p>
+          <p>Alongside her son, Manuel Rodriguez, she opened the first Sweet Water Manor home in 1994. Built on the belief that care should be personal, compassionate, and rooted in real relationships.</p>
+          <p>Many of our caregivers have been with us for years, not just because it&rsquo;s their job, but because they truly care. They build real relationships with our residents, learning their routines, preferences, and personalities.</p>
+          <div class="story-callout">&ldquo;Every resident should feel comfortable, cared for, and truly at home.&rdquo;</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="families" class="testimonials">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">Testimonials</span>
+          <h2>Trusted By Families Across Tampa Bay.</h2>
+          <p>Here&rsquo;s What Families Are Saying After Choosing Sweet Water:</p>
+        </div>
+        <div class="quote-grid">
+          <div class="quote">
+            <div class="mark">&ldquo;</div>
+            <p>The Abigail took wonderful care of my mother in law during the day while I took care of my young children. I would pick her up in the evening and she would be happy and had interaction with everyone. I would not have survived without them. They were so kind and we were so grateful! I highly recommend.</p>
+            <div class="who">Johanne</div>
+          </div>
+          <div class="quote">
+            <div class="mark">&ldquo;</div>
+            <p>Nothing can describe the sense of relief our family felt after placing my mother in a beautiful and safe place, staffed by truly incredible people: from administrators and nurses, to aides and caretakers, we are deeply grateful for the care my mother received while carrying out her remaining year.</p>
+            <div class="who">Susan</div>
+          </div>
+          <div class="quote">
+            <div class="mark">&ldquo;</div>
+            <p>I can never thank you enough for the care my father received while with you. The overall commitment of your staff, the general interest in engaging my dad, and the dignity he received were unparalleled. Thank you again.</p>
+            <div class="who">Rob</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book-tour" class="section-alt">
+      <div class="container">
+        <div class="booking-wrap">
+          <div class="booking-left">
+            <span class="eyebrow">Schedule a Tour</span>
+            <h2>Come See The Difference For Yourself</h2>
+            <div class="booking-photo"><img src="assets/contact-img.jpg" alt="Residents gathered together at a Sweetwater Manor celebration" /></div>
+            <p>Schedule a tour today and experience the comfort, care, and personal attention that makes Sweet Water Manor feel like home. Pick a time below and tell us a little about your loved one.</p>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><span>Choose who needs care and which home you&rsquo;d like to visit.</span></li>
+              <li><span class="step-num">2</span><span>Pick a tour time that fits your family&rsquo;s schedule.</span></li>
+              <li><span class="step-num">3</span><span>Our team reaches out to confirm your visit.</span></li>
+            </ul>
+            <p class="booking-call">Prefer to talk? Call <a href="tel:8132949778">(813) 294-9778</a> or <a href="tel:8135002739">(813) 500-2739</a>.</p>
+          </div>
+
+          <form class="funnel-form" id="tourForm">
+            <div class="field">
+              <label>1. Who are you looking for care for?</label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active">Mom</button>
+                <button type="button" class="pill-btn">Dad</button>
+                <button type="button" class="pill-btn">Spouse</button>
+                <button type="button" class="pill-btn">Another Loved One</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>2. Which home would you like to visit?</label>
+              <select id="homeSelect">
+                <option>Not sure yet (Recommend best fit)</option>
+                <option>The Alexa (Town &lsquo;n&rsquo; Country/Carrollwood)</option>
+                <option>The Austin (Lutz)</option>
+                <option>The Abigail (Hyde Park)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>3. What is your ideal timeline?</label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active">As soon as possible</button>
+                <button type="button" class="pill-btn">Within 30 days</button>
+                <button type="button" class="pill-btn">1 to 3 months</button>
+                <button type="button" class="pill-btn">Just exploring</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>4. Your Name</label><input type="text" placeholder="Your name" required /></div>
+              <div class="field"><label>Phone Number</label><input type="tel" placeholder="Your phone number" required /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Request My Tour</button>
+            <div class="preview-confirm" id="confirmBox">
+              <strong>Preview confirmation:</strong> On the live site, this request goes straight to the Sweetwater Manor team so they can confirm your tour.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand">Sweetwater Manor</span>
+          <p>Tampa&rsquo;s Finest in Assisted Living. Family owned and operated since 1994, with three small homes across Tampa Bay.</p>
+        </div>
+        <div>
+          <h4>Our Homes</h4>
+          <ul>
+            <li>The Alexa: 8615 Hulsey Road, Tampa, FL 33634</li>
+            <li>The Austin: 1011 Van Dyke Road, Lutz, FL 33548</li>
+            <li>The Abigail: 320 S. Delaware Avenue, Tampa, FL</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:8135002739">(813) 500-2739</a><br />
+            <a href="tel:8132949778">(813) 294-9778</a><br />
+            <a href="mailto:thesweetwatermanors@gmail.com">thesweetwatermanors@gmail.com</a><br />
+            2626 N. Dundee St. Tampa, FL 33629
+          </p>
+        </div>
+      </div>
+      <div class="preview-footnote">
+        Custom homepage preview prepared for Sweetwater Manor using publicly listed details and photos from sweetwatermanor.com.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:8132949778" class="btn btn-outline">Call (813) 294-9778</a>
+    <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+  </div>
+
+  <script>
+    document.querySelectorAll('.pill-group').forEach(group => {
+      group.addEventListener('click', e => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        group.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.getElementById('tourForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('confirmBox').classList.add('show');
+    });
+  </script>
+</body>
+</html>
