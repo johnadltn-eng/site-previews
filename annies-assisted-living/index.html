@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annie's Assisted Living Facility | Warm, Home-Like Senior Care in Tampa, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Literata:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Annie's brand palette, pulled from anniesalftampa.com CSS + logo */
+    :root {
+      --peach: #ffa87d;        /* top contact bar */
+      --coral: #df6556;        /* "Welcome Home!" headline */
+      --coral-logo: #e16452;   /* logo script */
+      --coral-deep: #cd5a46;   /* active menu / footer text */
+      --orange: #ff5800;       /* Contact Us button */
+      --teal: #0ca5cc;         /* Schedule a Tour button */
+      --teal-dark: #0a8bab;
+      --ink: #243e35;          /* body text */
+      --sage: #7d8f68;         /* section headings */
+      --blue: #87a9c9;         /* small caps labels */
+      --bg: #f9f6f5;           /* page background */
+      --bg-alt: #f0edee;       /* alternating section */
+      --footer: #f4ddcc;       /* footer */
+      --taupe: #cbb9a8;
+      --mauve: #c9b7bd;
+      --white: #ffffff;
+      --muted: #4d5f57;
+      --border: #e6dcda;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(36, 62, 53, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-family: 'Literata', Georgia, serif; color: var(--coral); font-weight: 600; }
+    h2 { font-family: 'Belleza', 'Literata', Georgia, serif; color: var(--sage); font-weight: 500; }
+    h3 { font-family: 'Belleza', Georgia, serif; color: var(--ink); font-weight: 500; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .utility-bar { background: var(--peach); color: #ffffff; font-size: 14.5px; font-weight: 700; padding: 9px 0; }
+    .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffffff; display: inline-block; }
+    .utility-links { display: flex; gap: 22px; align-items: center; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 20px; }
+    .brand img { height: 62px; width: auto; }
+    nav { display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500; color: var(--ink); }
+    nav a:hover, nav a.active { color: var(--coral-deep); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15.5px;
+      cursor: pointer; border: 2px solid transparent; font-family: inherit;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-orange { background: var(--orange); color: #ffffff; }
+    .btn-outline { background: transparent; color: var(--coral-deep); border-color: var(--coral); }
+    .btn-outline:hover { background: #fdeee9; }
+    .btn-lg { padding: 16px 30px; font-size: 17px; }
+
+    .hero { padding: 44px 0 56px; background: linear-gradient(90deg, var(--bg-alt) 60%, var(--bg) 60%); }
+    .hero-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 52px; align-items: center; }
+    .hero-photo {
+      position: relative; border-radius: 0 28px 0 28px; overflow: hidden;
+      box-shadow: var(--shadow); aspect-ratio: 4 / 5; background: var(--bg-alt);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .hero-photo .photo-tag {
+      position: absolute; left: 18px; bottom: 18px; background: rgba(255,255,255,0.94);
+      color: var(--coral-deep); font-family: 'Belleza', serif; font-size: 18px;
+      padding: 8px 16px; border-radius: 999px;
+    }
+    .eyebrow {
+      display: inline-block; font-family: 'Belleza', serif; font-size: 17px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: #4f6f93; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 48px; margin-bottom: 14px; }
+    .hero-quote { font-family: 'Literata', Georgia, serif; font-style: italic; font-size: 20px; color: var(--coral-logo); margin-bottom: 18px; }
+    .hero-lead { font-size: 18.5px; color: var(--muted); margin-bottom: 26px; max-width: 600px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid var(--mauve); }
+    .trust-item strong { display: block; font-family: 'Belleza', serif; font-size: 20px; color: var(--ink); font-weight: 500; }
+    .trust-item span { font-size: 14px; color: var(--muted); }
+
+    section { padding: 68px 0; }
+    .section-alt { background: var(--bg-alt); }
+    .section-header { max-width: 720px; margin-bottom: 36px; }
+    .section-header h2 { font-size: 38px; margin-bottom: 10px; }
+    .section-header p { color: var(--muted); font-size: 18px; }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 16px rgba(36, 62, 53, 0.05); display: flex; flex-direction: column; }
+    .card .card-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .card .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 24px 26px 28px; }
+    .card h3 { font-size: 24px; margin-bottom: 8px; }
+    .card p { font-size: 15.5px; color: var(--muted); }
+
+    .homes-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+    .home-card { grid-column: span 2; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .home-card:nth-child(4) { grid-column: 2 / span 2; }
+    .home-card .home-img { aspect-ratio: 4 / 3; overflow: hidden; }
+    .home-card .home-img img { width: 100%; height: 100%; object-fit: cover; }
+    .home-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .home-tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--coral-deep); background: #fdeee9; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+    .home-card h3 { font-size: 22px; margin-bottom: 4px; }
+    .home-card address { font-style: normal; color: var(--muted); font-size: 15px; }
+    .home-card .btn { align-self: flex-start; padding: 10px 18px; font-size: 14.5px; }
+
+    .booking-wrap { background: var(--white); border: 1.5px solid var(--border); border-radius: 24px; padding: 40px; box-shadow: var(--shadow); display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .booking-left h2 { font-size: 36px; margin-bottom: 12px; }
+    .booking-photo { margin-top: 4px; }
+    .booking-left p { color: var(--muted); margin-bottom: 20px; }
+    .booking-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 20px; }
+    .booking-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .step-list { list-style: none; display: grid; gap: 12px; }
+    .step-list li { display: flex; gap: 12px; font-size: 15.5px; }
+    .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--peach); color: #ffffff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .funnel-form { display: grid; gap: 16px; }
+    .field label { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn { padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--mauve); background: var(--bg); color: var(--ink); font-size: 14.5px; font-weight: 500; cursor: pointer; font-family: inherit; }
+    .pill-btn.active { border-color: var(--teal); background: var(--teal); color: #ffffff; }
+    .field select, .field input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1.5px solid var(--mauve); background: var(--bg); font-size: 16px; color: var(--ink); font-family: inherit; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .preview-confirm { display: none; background: #e6f6fa; border: 1.5px solid var(--teal); border-radius: 14px; padding: 18px; color: var(--ink); font-size: 15px; }
+    .preview-confirm.show { display: block; }
+
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    .story-photos { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; }
+    .story-photos .sp { border-radius: 18px; overflow: hidden; }
+    .story-photos .sp img { width: 100%; height: 100%; object-fit: cover; }
+    .story-photos .sp-main { grid-row: span 2; aspect-ratio: 3 / 4; }
+    .story-photos .sp-sub { aspect-ratio: 4 / 3; }
+    .story-copy h2 { font-size: 38px; margin-bottom: 16px; }
+    .story-copy p { color: var(--muted); margin-bottom: 14px; font-size: 17.5px; }
+    .story-callout { background: var(--footer); border-radius: 16px; padding: 20px 22px; margin-top: 8px; }
+    .story-callout strong { display: block; font-family: 'Belleza', serif; font-size: 24px; color: var(--coral-deep); font-weight: 500; }
+
+    footer { background: var(--footer); color: var(--ink); padding: 48px 0 40px; font-size: 15px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+    .footer-logo { height: 70px; width: auto; margin-bottom: 12px; }
+    footer h4 { font-family: 'Belleza', serif; color: var(--coral-deep); font-size: 21px; font-weight: 500; margin-bottom: 10px; }
+    footer p, footer li { color: var(--ink); font-size: 14.5px; line-height: 1.7; }
+    footer ul { list-style: none; }
+    .preview-footnote { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(205, 90, 70, 0.25); font-size: 13px; color: #5d4a44; }
+
+    .mobile-sticky { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .booking-wrap, .story-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cards-3 { grid-template-columns: 1fr 1fr; }
+      .homes-grid { grid-template-columns: 1fr 1fr; }
+      .home-card, .home-card:nth-child(4) { grid-column: auto; }
+      nav { display: none; }
+      .hero { background: var(--bg); }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 78px; font-size: 16.5px; }
+      .container { padding: 0 18px; }
+      .utility-links { display: none; }
+      .utility-inner { justify-content: center; }
+      .status-pill { font-size: 13px; }
+      .nav-actions .btn-outline { display: none; }
+      .nav-actions .btn-orange { padding: 9px 14px; font-size: 13.5px; white-space: nowrap; }
+      .brand img { height: 50px; }
+      .hero { padding: 20px 0 36px; }
+      .hero-grid { gap: 22px; }
+      .hero-photo { aspect-ratio: 4 / 5; border-radius: 0 22px 0 22px; }
+      .hero-photo img { object-position: center 18%; }
+      .hero h1 { font-size: 34px; }
+      .hero-quote { font-size: 18px; }
+      .hero-lead { font-size: 17px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; }
+      .trust-strip { grid-template-columns: 1fr; gap: 12px; }
+      .cards-3, .homes-grid, .form-row { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 24px 18px; }
+      section { padding: 44px 0; }
+      .section-header h2, .story-copy h2, .booking-left h2 { font-size: 30px; }
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        position: fixed; bottom: 0; left: 0; right: 0;
+        background: #ffffff; border-top: 1px solid var(--border);
+        padding: 10px 14px; z-index: 90; box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+      }
+      .mobile-sticky .btn { padding: 12px 10px; font-size: 14.5px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="status-pill"><span class="status-dot"></span> We are accepting new residents!</div>
+      <div class="utility-links">
+        <a href="tel:8134850316">Contact Us! (813) 485-0316</a>
+        <a href="mailto:anniesalftampa@gmail.com">anniesalftampa@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand"><img src="assets/Annies-assisted-living-family.png" alt="Annie's Assisted Living Facility" /></a>
+      <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#story">About Us</a>
+        <a href="#homes">Annie's Homes</a>
+        <a href="#care">What We Provide</a>
+        <a href="#book-tour">Book a Tour</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:8134850316" class="btn btn-outline">(813) 485-0316</a>
+        <a href="#book-tour" class="btn btn-orange">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <figure class="hero-photo">
+          <img src="assets/Momanddaughter-homepage.jpg" alt="An older mother and her daughter hugging outdoors" />
+          <figcaption class="photo-tag">Welcome Home!</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Annie's Assisted Living</span>
+          <h1>A Warm, Safe Haven for Your Loved One to Age Gracefully in Place.</h1>
+          <p class="hero-quote">&ldquo;A safe haven for seniors to age gracefully in place.&rdquo;</p>
+          <p class="hero-lead">
+            Founded in 2020 by Latonia Boykins in honor of her grandmother Annie, our five residential Tampa homes provide attentive daily care, freshly prepared meals, and in-house medical support in a genuine home setting.
+          </p>
+          <div class="hero-ctas">
+            <a href="#book-tour" class="btn btn-primary btn-lg">Schedule a Tour!</a>
+            <a href="tel:8134850316" class="btn btn-outline btn-lg">Call (813) 485-0316</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>5 Tampa Homes</strong><span>Carrollwood, Lake Magdalene &amp; North Tampa</span></div>
+            <div class="trust-item"><strong>In-House Medical</strong><span>Facility doctors, pharmacy &amp; lab technicians</span></div>
+            <div class="trust-item"><strong>Daily Care &amp; Meals</strong><span>Trained kitchen staff &amp; organic food options</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Everyday Care Built Around Your Family Member</h2>
+          <p>Everything your loved one needs to feel safe, respected, and supported every day under one roof.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card">
+            <div class="card-img"><img src="assets/annies-residents.jpg" alt="Two residents sitting together on a screened porch" /></div>
+            <div class="card-body">
+              <h3>Daily Living &amp; Nursing Care</h3>
+              <p>Dedicated, attentive staff assisting with daily activities and providing professional nursing care with cleanliness and dignity as top priorities.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="assets/Happy.jpg" alt="An older couple smiling together while playing cards" style="object-position:center 30%;" /></div>
+            <div class="card-body">
+              <h3>In-House Medical Coordination</h3>
+              <p>On-site access to facility physicians, pharmacy services, and lab technicians, plus collaboration with external agencies for physical and occupational therapy.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="assets/kitchen-annies-assited-living-family.jpg" alt="A bright dining and kitchen area inside one of the homes" /></div>
+            <div class="card-body">
+              <h3>Fresh Meals &amp; Home Comforts</h3>
+              <p>Nutritious meals prepared daily by trained kitchen staff (with organic food options), holiday dinners, screened-in patios, a theater room, weekly activities, private phones, internet, and cable TV.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="homes">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Five Residential Homes in Tampa</h2>
+          <p>Every Annie's home is designed as a clean, welcoming neighborhood residence rather than a crowded high-rise facility.</p>
+        </div>
+        <div class="homes-grid">
+          <div class="home-card">
+            <div class="home-img"><img src="assets/latania-annies-assited-living-family.jpg" alt="Aerial view of Annie's at Latania Drive" /></div>
+            <div class="home-body">
+              <div><span class="home-tag">Greater Carrollwood</span><h3>Annie's at Latania Drive</h3><address>3413 Latania Dr.<br/>Greater Carrollwood, FL 33618</address></div>
+              <a href="#book-tour" class="btn btn-outline">Tour This Home</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/Lake-Magdalene-2.jpg" alt="Front entrance of Annie's at Lake Magdalene" /></div>
+            <div class="home-body">
+              <div><span class="home-tag">Lake Magdalene</span><h3>Annie's at Lake Magdalene</h3><address>13202 Lake Magdalene Blvd.<br/>Tampa, FL 33618</address></div>
+              <a href="#book-tour" class="btn btn-outline">Tour This Home</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/Campus-Hill-Drive-1.jpg" alt="Front of Annie's at Campus Hill" /></div>
+            <div class="home-body">
+              <div><span class="home-tag">North Tampa</span><h3>Annie's at Campus Hill</h3><address>2601 Campus Hill Dr.<br/>Tampa, FL 33612</address></div>
+              <a href="#book-tour" class="btn btn-outline">Tour This Home</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/Cape-Bend-11.jpg" alt="Lakeside dock near Annie's at Cape Bend" /></div>
+            <div class="home-body">
+              <div><span class="home-tag">Tampa 33613</span><h3>Annie's at Cape Bend</h3><address>2011 Cape Bend Ave.<br/>Tampa, FL 33613</address></div>
+              <a href="#book-tour" class="btn btn-outline">Tour This Home</a>
+            </div>
+          </div>
+          <div class="home-card">
+            <div class="home-img"><img src="assets/Noreast-44.jpg" alt="Lake view near Annie's at Noreast Lake Drive" /></div>
+            <div class="home-body">
+              <div><span class="home-tag">Carrollwood / 33618</span><h3>Annie's at Noreast Lake Drive</h3><address>12205 Noreast Lake Drive<br/>Tampa, FL 33618</address></div>
+              <a href="#book-tour" class="btn btn-outline">Tour This Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book-tour" class="section-alt">
+      <div class="container">
+        <div class="booking-wrap">
+          <div class="booking-left">
+            <span class="eyebrow">1-Minute Tour Request</span>
+            <h2>Book a Private Tour<br/>or Care Call</h2>
+            <div class="booking-photo"><img src="assets/Momanddaughter.jpg" alt="An older woman and a younger woman sitting together on a park bench" /></div>
+            <p>Researching care for a parent late at night or between errands? Pick a time below and tell us a little about your loved one so we can prepare for your visit.</p>
+            <ul class="step-list">
+              <li><span class="step-num">1</span><span>Choose who needs care and your preferred Tampa home.</span></li>
+              <li><span class="step-num">2</span><span>Pick a tour window that fits your family's schedule.</span></li>
+              <li><span class="step-num">3</span><span>Get an instant confirmation and friendly reminder before your visit.</span></li>
+            </ul>
+          </div>
+
+          <form class="funnel-form" id="tourForm">
+            <div class="field">
+              <label>1. Who are you looking for care for?</label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active">Mom</button>
+                <button type="button" class="pill-btn">Dad</button>
+                <button type="button" class="pill-btn">Spouse</button>
+                <button type="button" class="pill-btn">Another Loved One</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>2. Which Tampa home would you like to visit?</label>
+              <select id="homeSelect">
+                <option>Not sure yet (Recommend best fit)</option>
+                <option>Annie's at Latania Drive (Carrollwood 33618)</option>
+                <option>Annie's at Lake Magdalene (Tampa 33618)</option>
+                <option>Annie's at Campus Hill (Tampa 33612)</option>
+                <option>Annie's at Cape Bend (Tampa 33613)</option>
+                <option>Annie's at Noreast Lake Drive (Tampa 33618)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>3. What is your ideal timeline?</label>
+              <div class="pill-group">
+                <button type="button" class="pill-btn active">As soon as possible</button>
+                <button type="button" class="pill-btn">Within 30 days</button>
+                <button type="button" class="pill-btn">1&ndash;3 months</button>
+                <button type="button" class="pill-btn">Just exploring</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>4. Your Name</label><input type="text" placeholder="e.g. Sarah Miller" required /></div>
+              <div class="field"><label>Phone Number</label><input type="tel" placeholder="(813) 555-0199" required /></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Request My Private Tour</button>
+            <div class="preview-confirm" id="confirmBox">
+              <strong>Interactive Preview Confirmation:</strong> In the live site, submitting this form alerts Annie's team immediately, adds the tour to your calendar, and sends the family an automatic confirmation and reminder.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container story-grid">
+        <div class="story-photos">
+          <div class="sp sp-main"><img src="assets/Assisted-Living-Family-Gallery-2.jpg" alt="Exterior of one of Annie's homes with a landscaped walkway" /></div>
+          <div class="sp sp-sub"><img src="assets/Cape-Bend-02.jpg" alt="Front of a brick Annie's home" /></div>
+          <div class="sp sp-sub"><img src="assets/CampusHillDrive.jpg" alt="Annie's home with a green front lawn" /></div>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">Why Families Choose Annie's</span>
+          <h2>Built in Honor of a Grandmother, Grown Across Tampa.</h2>
+          <p>Formed in 2020 during the height of the pandemic, Annie's Assisted Living was established by Latonia Boykins to honor the memory of her beloved grandmother, Annie.</p>
+          <p>What began as a single mission to provide compassionate, respectful care has grown into five residential homes in Tampa, Florida, where caregiving and cleanliness come first every single day.</p>
+          <div class="story-callout">
+            <strong>Call (813) 485-0316</strong>
+            The best way to know if Annie's feels right for your loved one is to visit in person, meet our caregivers, and see the home firsthand.
+            <div style="margin-top:14px;"><a href="#book-tour" class="btn btn-primary">Book Your Tour Online</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo" src="assets/Annies-assisted-living-family.png" alt="Annie's Assisted Living Facility" />
+          <p>Five family-founded residential assisted living homes in Tampa, Florida. Providing daily care, nutritious meals, and in-house medical coordination since 2020.</p>
+        </div>
+        <div>
+          <h4>Tampa Locations</h4>
+          <ul>
+            <li>3413 Latania Dr., Greater Carrollwood, FL 33618</li>
+            <li>13202 Lake Magdalene Blvd., Tampa, FL 33618</li>
+            <li>2601 Campus Hill Dr., Tampa, FL 33612</li>
+            <li>2011 Cape Bend Ave., Tampa, FL 33613</li>
+            <li>12205 Noreast Lake Drive, Tampa, FL 33618</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Admissions</h4>
+          <p>Phone: (813) 485-0316<br/>Email: anniesalftampa@gmail.com<br/>Tampa, Florida</p>
+        </div>
+      </div>
+      <div class="preview-footnote">
+        Custom Homepage Redesign Preview prepared for Annie's Assisted Living Facility using publicly listed facility details and photos from anniesalftampa.com.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:8134850316" class="btn btn-outline">Call (813) 485-0316</a>
+    <a href="#book-tour" class="btn btn-primary">Book a Tour</a>
+  </div>
+
+  <script>
+    document.querySelectorAll('.pill-group').forEach(group => {
+      group.addEventListener('click', e => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        group.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.getElementById('tourForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('confirmBox').classList.add('show');
+    });
+  </script>
+</body>
+</html>
