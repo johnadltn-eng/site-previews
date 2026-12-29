@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>El Molino Rose Villa | Luxury Board and Care in Pasadena, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Volkhov:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* El Molino Rose Villa brand palette, sampled from elmolinorosevilla.com */
+    :root {
+      --blue: #1a259e;        /* site title, nav and headings */
+      --blue-deep: #121a73;
+      --blue-soft: #3a45b8;
+      --rose: #c2185b;        /* rose accent */
+      --ink: #363636;         /* body text */
+      --muted: #555555;
+      --bg: #ffffff;
+      --bg-alt: #f5f6fc;       /* light tint of brand blue */
+      --tint: #eceefb;
+      --border: #e1e3f1;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(18, 26, 115, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Alegreya Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 18px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Volkhov', Georgia, serif; font-weight: 700; line-height: 1.2; color: var(--blue); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar { background: var(--blue); color: #fff; font-size: 15px; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 0; }
+    .topbar span, .topbar a { white-space: nowrap; }
+    .topbar-right { display: flex; gap: 22px; }
+    .topbar a:hover { text-decoration: underline; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0; }
+    .brand {
+      font-family: 'Montserrat', 'Alegreya Sans', sans-serif; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--blue);
+      font-size: 22px; line-height: 1.15;
+    }
+    .brand small { display: block; font-size: 12px; letter-spacing: 0.22em; color: var(--blue-soft); margin-top: 3px; }
+    nav { display: flex; gap: 24px; font-weight: 500; font-size: 15.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+    nav a:hover { color: var(--rose); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-phone { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 18px; color: var(--blue); white-space: nowrap; }
+    .nav-phone:hover { color: var(--rose); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 6px; font-weight: 700; font-size: 15.5px;
+      letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+      cursor: pointer; border: 2px solid transparent; font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+    .btn-outline { background: #fff; color: var(--blue); border-color: var(--blue); }
+    .btn-outline:hover { background: var(--tint); }
+    .btn-lg { padding: 15px 28px; font-size: 16.5px; }
+
+    /* Hero */
+    .hero { background: linear-gradient(180deg, #ffffff 0%, var(--bg-alt) 100%); padding: 54px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue); background: var(--tint); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 58px; line-height: 1.05; margin-bottom: 8px; }
+    .hero .sub { font-family: 'Volkhov', Georgia, serif; font-style: italic; font-size: 25px; color: var(--rose); margin-bottom: 18px; }
+    .hero p.lead { font-size: 19.5px; color: var(--muted); max-width: 540px; margin-bottom: 26px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.lead-short { display: none; }
+    .hero-photo { position: relative; }
+    .hero-copy .hero-photo { display: none; }
+    .hero-photo img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%;
+      border-radius: var(--radius); box-shadow: var(--shadow); border: 6px solid #fff;
+    }
+    .hero-badge {
+      position: absolute; left: 22px; bottom: -18px; background: var(--blue); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; box-shadow: var(--shadow);
+    }
+
+    .band { background: var(--blue); color: #fff; padding: 22px 0; margin-top: 18px; }
+    .band-inner { display: flex; justify-content: center; align-items: center; gap: 14px 40px; flex-wrap: wrap; text-align: center; }
+    .band .since { font-family: 'Volkhov', Georgia, serif; font-size: 25px; }
+    .band ul { list-style: none; display: flex; gap: 12px 28px; flex-wrap: wrap; justify-content: center; font-weight: 500; font-size: 17px; }
+    .band li::before { content: "\2713"; margin-right: 7px; color: #f7b6cf; font-weight: 700; }
+
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .section-head .kicker { font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); margin-bottom: 8px; }
+    .section-head h2 { font-size: 40px; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 19px; }
+
+    /* Story */
+    .story-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .story-copy h2 { font-size: 40px; margin-bottom: 16px; }
+    .story-copy p { color: var(--muted); margin-bottom: 14px; font-size: 19px; }
+    .story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .story-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; box-shadow: var(--shadow); }
+    .story-photos .tall { grid-column: 1 / -1; aspect-ratio: 16 / 9; object-position: 50% 40%; }
+
+    /* Highlights */
+    .why { background: var(--bg-alt); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .why-card { background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--blue); border-radius: var(--radius); padding: 26px 24px; }
+    .why-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .why-card p { color: var(--muted); font-size: 17px; }
+
+    /* Care */
+    .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .svc-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .svc-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .svc-body { padding: 20px 20px 24px; }
+    .svc-body h3 { font-size: 22px; margin-bottom: 8px; }
+    .svc-body p { color: var(--muted); font-size: 16.5px; }
+
+    /* Life at home */
+    .life { background: var(--bg-alt); }
+    .life-grid { display: grid; grid-template-columns: 1.1fr 1fr 0.8fr; grid-template-rows: auto auto; gap: 16px; }
+    .life-item { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+    .life-item img { width: 100%; height: 100%; object-fit: cover; }
+    .life-item figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 10px; color: #fff; font-weight: 700; font-size: 16px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,14,60,0.78) 100%);
+    }
+    .life-item.big { grid-row: 1 / 3; }
+    .life-item.big img { aspect-ratio: 4 / 3.4; }
+    .life-item:not(.big) img { aspect-ratio: 4 / 3; }
+    .life-item.portrait img { object-position: 50% 22%; }
+
+    /* Awards */
+    .award-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .award-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .award-imgs img { width: 100%; border-radius: 10px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .award-list { list-style: none; display: grid; gap: 16px; }
+    .award-list li { padding: 16px 18px; border-left: 4px solid var(--blue); background: var(--bg-alt); border-radius: 0 10px 10px 0; color: var(--muted); }
+    .award-list li strong { color: var(--blue); display: block; font-size: 19px; margin-bottom: 2px; }
+
+    /* Reviews */
+    .reviews { background: var(--bg-alt); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .rev-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; }
+    .rev-card .quote { font-family: 'Volkhov', Georgia, serif; font-size: 44px; line-height: 0.6; color: var(--rose); margin-bottom: 14px; }
+    .rev-card p { color: var(--muted); font-size: 17px; flex: 1; }
+    .rev-card .who { margin-top: 14px; font-weight: 700; color: var(--blue); }
+
+    /* Tour */
+    .tour { background: var(--blue); color: #fff; }
+    .tour-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+    .tour h2 { color: #fff; font-size: 42px; margin-bottom: 14px; }
+    .tour .tour-lead { font-size: 19px; color: #e6e8fb; margin-bottom: 24px; }
+    .tour-info { list-style: none; display: grid; gap: 12px; font-size: 18px; }
+    .tour-info li strong { display: block; font-size: 13.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #f7b6cf; }
+    .tour-info a:hover { text-decoration: underline; }
+    .tour-photo { margin-top: 26px; }
+    .tour-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 4px solid rgba(255,255,255,0.35); }
+    .form-card { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .form-card h3 { font-size: 26px; margin-bottom: 4px; }
+    .form-card .form-sub { color: var(--muted); margin-bottom: 18px; font-size: 16.5px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 700; font-size: 15.5px; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; font: inherit; font-size: 16.5px; padding: 11px 12px; border: 1.5px solid #c9cce6; border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-card .btn { width: 100%; margin-top: 4px; }
+    .form-note { font-size: 14px; color: var(--muted); text-align: center; margin-top: 10px; }
+    .confirm { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: var(--tint); color: var(--blue-deep); font-weight: 700; text-align: center; }
+    .confirm.show { display: block; }
+
+    footer { background: #0e1457; color: #e3e5f6; padding: 44px 0 26px; font-size: 16.5px; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+    footer h4 { font-family: 'Volkhov', Georgia, serif; color: #fff; font-size: 20px; margin-bottom: 10px; }
+    footer .brand { color: #fff; display: inline-block; margin-bottom: 12px; }
+    footer .brand small { color: #c9cdf5; }
+    footer a:hover { text-decoration: underline; }
+    .preview-footnote { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13.5px; color: #b3b8e6; text-align: center; }
+
+    .mobile-sticky { display: none; }
+    .call-icon { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .story-grid, .award-grid, .tour-grid { grid-template-columns: 1fr; gap: 32px; }
+      .rev-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; padding-bottom: 84px; }
+      .container { padding: 0 18px; }
+      .topbar { font-size: 13.5px; }
+      .topbar-inner { justify-content: center; padding: 6px 0; }
+      .topbar-addr { display: none; }
+      .topbar-right { gap: 14px; justify-content: center; width: 100%; }
+      .nav-inner { padding: 9px 0; }
+      .brand { font-size: 16px; letter-spacing: 0.1em; }
+      .brand small { font-size: 10.5px; }
+      .nav-phone { display: none; }
+      .nav-actions .btn { display: none; }
+      .call-icon {
+        display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+        background: var(--tint); color: var(--blue); border: 1.5px solid var(--border);
+      }
+      .call-icon svg { width: 21px; height: 21px; }
+
+      .hero { padding: 18px 0 30px; }
+      .lead-full { display: none; }
+      .lead-short { display: inline; }
+      .hero-grid { display: flex; flex-direction: column; gap: 0; }
+      .hero-copy { display: contents; }
+      .eyebrow { order: 1; align-self: flex-start; font-size: 12.5px; margin-bottom: 12px; }
+      .hero h1 { order: 2; font-size: 40px; }
+      .hero .sub { order: 3; font-size: 20px; margin-bottom: 14px; }
+      .hero-copy .hero-photo { display: block; order: 4; width: 100%; margin-bottom: 18px; }
+      .hero-photo-desktop { display: none; }
+      .hero-photo img { aspect-ratio: 3 / 2; border-width: 4px; border-radius: 14px; object-position: 50% 30%; }
+      .hero-badge { left: 14px; bottom: -14px; font-size: 13.5px; padding: 7px 13px; }
+      .hero p.lead { order: 5; font-size: 17px; margin: 4px 0 14px; }
+      .hero-ctas { order: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+      .hero-ctas .btn { padding: 14px 8px; font-size: 14.5px; }
+
+      .band { margin-top: 14px; padding: 18px 0; }
+      .band .since { font-size: 22px; }
+      .band ul { font-size: 16px; gap: 6px 18px; }
+
+      section { padding: 52px 0; }
+      .section-head { margin-bottom: 28px; }
+      .section-head h2 { font-size: 31px; }
+      .section-head p { font-size: 17px; }
+      .story-copy h2 { font-size: 31px; }
+      .story-copy p { font-size: 17.5px; }
+      .why-grid { grid-template-columns: 1fr; gap: 14px; }
+      .svc-grid { grid-template-columns: 1fr; gap: 16px; }
+      .svc-card { flex-direction: row; }
+      .svc-card img { width: 38%; aspect-ratio: auto; }
+      .svc-body { padding: 14px 16px; width: 62%; }
+      .svc-body h3 { font-size: 21px; }
+      .svc-body p { font-size: 15.5px; }
+      .life-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .life-item.big { grid-column: 1 / -1; grid-row: auto; }
+      .life-item.big img { aspect-ratio: 4 / 3; }
+      .life-item figcaption { font-size: 13.5px; padding: 20px 9px 7px; }
+      .award-imgs { gap: 10px; }
+      .rev-card { padding: 20px; }
+      .tour h2 { font-size: 32px; }
+      .form-card { padding: 22px 18px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,0.97); border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 20px rgba(18, 26, 115, 0.12);
+      }
+      .mobile-sticky .btn { padding: 13px 6px; font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-addr">1144 North El Molino Avenue, Pasadena, CA 91104</span>
+      <div class="topbar-right">
+        <a href="tel:6267914629">(626) 791-4629</a>
+        <a href="mailto:elmolinorose@gmail.com">elmolinorose@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">El Molino Rose Villa<small>Pasadena, California</small></a>
+      <nav>
+        <a href="#story">Our Story</a>
+        <a href="#care">Care</a>
+        <a href="#life">Life Here</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:6267914629" class="nav-phone">(626) 791-4629</a>
+        <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+        <a href="tel:6267914629" class="call-icon" aria-label="Call (626) 791-4629">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Family owned &middot; Pasadena, CA</span>
+          <h1>We LOVE our elderly.</h1>
+          <div class="sub">Luxury Board and Care for seniors, Dementia and Alzheimer&rsquo;s</div>
+          <div class="hero-photo">
+            <img src="assets/hero-staff-birthday.jpg" alt="The El Molino Rose Villa staff celebrating a birthday with balloons and cake" width="1024" height="768" />
+            <div class="hero-badge">Caring since 2004</div>
+          </div>
+          <p class="lead"><span class="lead-full">Since 2004, we&rsquo;ve had the privilege of caring for some amazing ladies and gentlemen here in our home. From the first moment you walk in, you will hear the laughter and see the smiles of the wonderful people residing here.</span><span class="lead-short">Since 2004, we&rsquo;ve cared for some amazing ladies and gentlemen in our home, with laughter and smiles from the first moment you walk in.</span></p>
+          <div class="hero-ctas">
+            <a href="#book-tour" class="btn btn-primary btn-lg">Schedule a Tour</a>
+            <a href="tel:6267914629" class="btn btn-outline btn-lg">Call (626) 791-4629</a>
+          </div>
+        </div>
+        <div class="hero-photo hero-photo-desktop">
+          <img src="assets/hero-staff-birthday.jpg" alt="The El Molino Rose Villa staff celebrating a birthday with balloons and cake" width="1024" height="768" />
+          <div class="hero-badge">Caring since 2004</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="container band-inner">
+        <div class="since">Family owned and operated</div>
+        <ul>
+          <li>3:1 resident to caregiver ratio</li>
+          <li>All-inclusive pricing</li>
+          <li>Memory care for Dementia &amp; Alzheimer&rsquo;s</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="story">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <h2>If only these walls could talk!</h2>
+          <p>As a family-owned and operated Luxury Board and Care for the elderly, our number one priority is for the care and well-being of all our residents. We start with the most important ingredient: LOVE. We add a little bit of laughter, some home cooking, attentive and loving caregivers, and we believe we&rsquo;ve got the perfect recipe.</p>
+          <p>In contrast with nursing homes and larger assisted living facilities, we provide personalized care in the comfort of a home-like setting. Our experience is with elderly suffering from Alzheimer&rsquo;s, Dementia, Parkinson&rsquo;s, recent falls, and hospitalization.</p>
+          <p>We understand that the 24-hour around the clock care can often take a toll on family and friends. With two on-site Certified Administrators and dedicated caregivers, we strive to provide our residents with the highest level of compassion and care.</p>
+        </div>
+        <div class="story-photos">
+          <img class="tall" src="assets/joe-and-andy.jpg" alt="A caregiver and a resident giving thumbs up together on the patio" loading="lazy" />
+          <img src="assets/front-porch.jpg" alt="The front porch of El Molino Rose Villa with roses in bloom" loading="lazy" />
+          <img src="assets/porch-chairs.jpg" alt="Chairs on the front porch of El Molino Rose Villa" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">A Step Above</div>
+          <h2>What makes our home special</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>All-inclusive</h3>
+            <p>We don&rsquo;t charge for anything extra such as care-levels, hygiene products, incontinence supplies, meals and snacks, bedside services, haircuts, nail trimming, etc.</p>
+          </div>
+          <div class="why-card">
+            <h3>Two full-time Certified Administrators</h3>
+            <p>2 full-time Certified Administrators on-site with a combined 27 years of experience. Most Board and Cares only have 1 part-time Administrator.</p>
+          </div>
+          <div class="why-card">
+            <h3>No notice to vacate</h3>
+            <p>We stand by our service of excellence by never requiring a notice to vacate.</p>
+          </div>
+          <div class="why-card">
+            <h3>Stay connected</h3>
+            <p>We provide access to Skype, Zoom, and FaceTime video calls so friends and family can stay in touch with their loved ones over long distances.</p>
+          </div>
+          <div class="why-card">
+            <h3>Therapy continues here</h3>
+            <p>We work hand-in-hand with physical and occupational therapists, shadow their visits, and continue the therapy long after the scheduled visits.</p>
+          </div>
+          <div class="why-card">
+            <h3>On-site owners</h3>
+            <p>We constantly engage with our residents to build meaningful connections. Lots of love, compassion, and attention to the small things.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Our Care</div>
+          <h2>Personalized care, every day</h2>
+          <p>Assistance with all day-to-day living activities for seniors over 60.</p>
+        </div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <img src="assets/resident-rita.jpg" alt="A smiling resident seated by a sunny window" loading="lazy" />
+            <div class="svc-body">
+              <h3>Daily living</h3>
+              <p>Help with dressing, eating, toileting, bathing, grooming and mobility, plus help taking medications and ordering refills.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <img src="assets/carmens-birthday.jpg" alt="A resident smiling with her birthday cake" loading="lazy" style="object-position: 50% 18%;" />
+            <div class="svc-body">
+              <h3>Home cooking</h3>
+              <p>Three nutritious meals per day and in-between meal snacks. Special diets easily accommodated.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <img src="assets/private-room.jpg" alt="A resident bedroom at El Molino Rose Villa" loading="lazy" />
+            <div class="svc-body">
+              <h3>Comfortable rooms</h3>
+              <p>4 bedrooms: 2 shared rooms and 2 private rooms, with full electric hospital beds and luxurious room decor and furniture.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <img src="assets/shared-room.jpg" alt="A shared bedroom at El Molino Rose Villa" loading="lazy" />
+            <div class="svc-body">
+              <h3>Respite &amp; hospice</h3>
+              <p>Short-term respite stays available. Licensed for six Hospice Waivers, working hand-in-hand with hospice and home health.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="life" id="life">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Life at El Molino</div>
+          <h2>Birthdays, holidays and lots of laughter</h2>
+          <p>Every birthday lasts 2 days here&hellip; and yes there is cake and lots of Birthday decorations!</p>
+        </div>
+        <div class="life-grid">
+          <figure class="life-item big">
+            <img src="assets/christmas-sing-along.jpg" alt="Residents gathered in the living room for a Christmas sing-along" loading="lazy" />
+            <figcaption>Celebrating the holidays</figcaption>
+          </figure>
+          <figure class="life-item">
+            <img src="assets/hero-staff-birthday.jpg" alt="Staff celebrating a birthday together" loading="lazy" style="object-position: 50% 30%;" />
+            <figcaption>Birthday celebrations</figcaption>
+          </figure>
+          <figure class="life-item portrait">
+            <img src="assets/carmens-birthday.jpg" alt="Carmen celebrating her 82nd birthday" loading="lazy" />
+            <figcaption>Carmen&rsquo;s 82nd birthday</figcaption>
+          </figure>
+          <figure class="life-item">
+            <img src="assets/joe-and-andy.jpg" alt="A caregiver and resident on the patio" loading="lazy" style="object-position: 50% 30%;" />
+            <figcaption>Joe and Andy</figcaption>
+          </figure>
+          <figure class="life-item">
+            <img src="assets/front-porch.jpg" alt="Front porch with roses" loading="lazy" />
+            <figcaption>Our front porch</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <div class="container award-grid">
+        <div class="award-imgs">
+          <img src="assets/award-2016.jpg" alt="Best of Senior Living 2016 award presented to El Molino Rose Villa" loading="lazy" />
+          <img src="assets/award-2017.jpg" alt="Best of Senior Living 2017 award presented to El Molino Rose Villa" loading="lazy" />
+        </div>
+        <div>
+          <div class="section-head" style="text-align:left; margin:0 0 22px;">
+            <div class="kicker">Awards &amp; Recognitions</div>
+            <h2>Recognized for our care</h2>
+          </div>
+          <ul class="award-list">
+            <li><strong>Best of Senior Living in Pasadena, 2016 &amp; 2017</strong>Winner by SeniorAdvisor.com.</li>
+            <li><strong>#2 of 1,430 in Los Angeles County</strong>Geriatric Nursing ranked our Assisted Living Facility the #2 facility out of 1,430 active Assisted Living Facilities in Los Angeles County.</li>
+            <li><strong>Perfect scores, no deficiencies</strong>Unannounced Department of Social Services visits on 05/06/2019, 05/16/2022, 05/27/2023, 03/22/2024 and 05/08/2025, with perfect scores and no deficiencies.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Testimonials</div>
+          <h2>From the families we&rsquo;ve cared for</h2>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-card">
+            <div class="quote">&ldquo;</div>
+            <p>Thank you for all you did for my dad. I know this is a difficult time for you as well because you were with him every day. I am thankful that I know my dad was always well cared for and living in a wonderful home.</p>
+            <div class="who">- Ruth P.</div>
+          </div>
+          <div class="rev-card">
+            <div class="quote">&ldquo;</div>
+            <p>On behalf of the entire Duffy family we want to sincerely thank the two of you for all the love and care you gave to our parents in their sunset days. We know it was our Dad&rsquo;s deep desire that he spend his final days on earth at home, not in a facility. And more than that, to spend those days together with our Mom.</p>
+            <div class="who">- The Duffy Family</div>
+          </div>
+          <div class="rev-card">
+            <div class="quote">&ldquo;</div>
+            <p>I want to thank you and your staff for all the love and care you take in caring for my mother Carmen. All you do for her is greatly appreciated! You have proven you go beyond in caring for my mother.</p>
+            <div class="who">- Brenda V.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour" id="book-tour">
+      <div class="container tour-grid">
+        <div>
+          <h2>Schedule a Tour</h2>
+          <p class="tour-lead">Come and see for yourself what truly makes our home the number one choice for your loved one. Tell us a little about your family and we&rsquo;ll get back to you.</p>
+          <ul class="tour-info">
+            <li><strong>Call</strong><a href="tel:6267914629">(626) 791-4629</a></li>
+            <li><strong>Email</strong><a href="mailto:elmolinorose@gmail.com">elmolinorose@gmail.com</a></li>
+            <li><strong>Visit</strong>1144 North El Molino Avenue, Pasadena, CA 91104</li>
+            <li><strong>License</strong>198601951</li>
+          </ul>
+          <div class="tour-photo">
+            <img src="assets/front-porch.jpg" alt="Front porch of El Molino Rose Villa" loading="lazy" />
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Request a Tour</h3>
+          <p class="form-sub">Share a few details and we&rsquo;ll follow up with you.</p>
+          <form id="tourForm">
+            <div class="field-row">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field-row">
+              <div class="field">
+                <label for="care">I&rsquo;m looking for</label>
+                <select id="care" name="care">
+                  <option>Board and Care</option>
+                  <option>Memory Care</option>
+                  <option>Respite Care</option>
+                  <option>Waiting List</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field"><label for="date">Preferred tour day</label><input id="date" name="date" type="date" /></div>
+            </div>
+            <div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" name="msg"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg">Schedule a Tour</button>
+            <p class="form-note">Prefer to talk? Call <a href="tel:6267914629" style="color:var(--blue); font-weight:700;">(626) 791-4629</a></p>
+            <div class="confirm" id="confirmBox">Thanks! This is a preview form. On the live site, this request would go straight to El Molino Rose Villa.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="brand">El Molino Rose Villa<small>Pasadena, California</small></span>
+          <p>We LOVE our elderly. A family-owned and operated luxury Board and Care, caring for residents since 2004.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            <a href="tel:6267914629">(626) 791-4629</a><br />
+            <a href="mailto:elmolinorose@gmail.com">elmolinorose@gmail.com</a><br />
+            1144 North El Molino Avenue<br />Pasadena, CA 91104
+          </p>
+        </div>
+        <div>
+          <h4>License</h4>
+          <p>License Number: 198601951</p>
+        </div>
+      </div>
+      <div class="preview-footnote">Homepage preview prepared for El Molino Rose Villa using their own photos and publicly listed details from elmolinorosevilla.com.</div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:6267914629" class="btn btn-outline">Call (626) 791-4629</a>
+    <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+  </div>
+
+  <script>
+    document.getElementById('tourForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('confirmBox').classList.add('show');
+    });
+  </script>
+</body>
+</html>
