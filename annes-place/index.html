@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Anne's Place Assisted Living | Caring for Your Loved Ones Like They're Our Own | Escondido, CA</title>
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Anne's Place brand palette, from escondidoassistedliving.com */
+    :root {
+      --navy: #2B4F7A;
+      --navy-deep: #1f3b5c;
+      --blue: #3A74BA;
+      --sky: #A2D7F3;
+      --sky-soft: #EFF9FF;
+      --sky-mid: #CFEEFF;
+      --peach: #FFBC7D;
+      --ink: #212121;
+      --muted: #4a4f57;
+      --bg: #ffffff;
+      --bg-alt: #f6fbfe;
+      --card: #ffffff;
+      --border: #dceaf3;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(43, 79, 122, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 17px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Poppins', 'Nunito', sans-serif; font-weight: 600; line-height: 1.18; color: var(--navy); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar { background: var(--navy); color: #fff; font-size: 14.5px; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 0; }
+    .topbar span, .topbar a { white-space: nowrap; }
+    .topbar-right { display: flex; gap: 22px; }
+    .topbar a:hover { text-decoration: underline; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 10px; padding-bottom: 10px; }
+    .logo img { height: 54px; width: auto; }
+    nav { display: flex; gap: 26px; font-weight: 700; font-size: 16px; color: var(--ink); }
+    nav a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-phone { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 18px; color: var(--navy); white-space: nowrap; }
+    .nav-phone:hover { color: var(--blue); }
+    .call-icon { display: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-weight: 800; font-size: 16px;
+      white-space: nowrap; cursor: pointer; border: 2px solid transparent; font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-primary:hover { background: var(--blue); border-color: var(--blue); }
+    .btn-sky { background: var(--sky); color: var(--navy-deep); border-color: var(--sky); }
+    .btn-sky:hover { background: var(--sky-mid); }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--navy); }
+    .btn-outline:hover { background: var(--sky-soft); }
+    .btn-lg { padding: 15px 28px; font-size: 17px; }
+
+    /* Hero */
+    .hero { background: linear-gradient(180deg, #ffffff 0%, var(--bg-alt) 100%); padding: 52px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--navy); background: var(--sky-mid); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 50px; line-height: 1.08; margin-bottom: 18px; text-transform: uppercase; letter-spacing: -0.01em; }
+    .hero p.lead { font-size: 18.5px; color: var(--muted); max-width: 560px; margin-bottom: 12px; }
+    .hero p.visit { font-size: 18px; color: var(--navy); font-weight: 700; margin-bottom: 26px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-photo { position: relative; }
+    .hero-copy .hero-photo { display: none; }
+    .hero-photo img {
+      width: 100%; aspect-ratio: 1093 / 781; object-fit: cover; object-position: center;
+      border-radius: var(--radius); box-shadow: var(--shadow); border: 6px solid #fff;
+    }
+    .hero-badge {
+      position: absolute; left: 22px; bottom: -18px; background: var(--navy); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 15px; box-shadow: var(--shadow);
+    }
+
+    .band { background: var(--sky); color: var(--navy-deep); padding: 20px 0; margin-top: 18px; }
+    .band-inner { display: flex; justify-content: center; align-items: center; gap: 12px 38px; flex-wrap: wrap; text-align: center; }
+    .band .since { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 22px; }
+    .band ul { list-style: none; display: flex; gap: 10px 26px; flex-wrap: wrap; justify-content: center; font-weight: 800; font-size: 16.5px; }
+    .band li::before { content: "\2713"; margin-right: 7px; color: var(--navy); font-weight: 800; }
+
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto 42px; }
+    .section-head .kicker { font-weight: 800; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+    .section-head h2 { font-size: 38px; margin-bottom: 12px; }
+    .section-head p { color: var(--muted); font-size: 18px; }
+
+    .why { background: var(--bg); }
+    .why-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .why-copy .kicker { font-weight: 800; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+    .why-copy h2 { font-size: 38px; margin-bottom: 16px; }
+    .why-copy p { color: var(--muted); margin-bottom: 14px; font-size: 17.5px; }
+    .why-photos { display: grid; gap: 16px; }
+    .why-photos img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .why-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+    .why-card { background: var(--sky-soft); border: 1px solid var(--border); border-top: 5px solid var(--sky); border-radius: var(--radius); padding: 26px 24px; }
+    .why-card h3 { font-size: 22px; margin-bottom: 8px; }
+    .why-card p { color: var(--muted); }
+
+    .services { background: var(--bg-alt); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .svc-card { background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .svc-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .svc-body { padding: 20px 22px 24px; }
+    .svc-body h3 { font-size: 21px; margin-bottom: 8px; }
+    .svc-body p { color: var(--muted); font-size: 16px; }
+    .svc-list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+    .svc-list li { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .svc-list strong { display: block; color: var(--navy); font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 4px; }
+    .svc-list span { color: var(--muted); font-size: 15.5px; }
+
+    .homes { background: #fff; }
+    .home-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .home-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .home-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .home-body { padding: 18px 18px 20px; }
+    .home-body h3 { font-size: 20px; margin-bottom: 4px; }
+    .home-body .addr { color: var(--muted); font-size: 15.5px; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { background: var(--sky-soft); border: 1px solid var(--sky-mid); color: var(--navy); font-size: 13px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .home-body .lic { font-size: 13px; color: #6b7280; margin-top: 10px; }
+
+    .reviews { background: var(--bg-alt); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .rev-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .rev-card blockquote { color: var(--ink); font-size: 16.5px; }
+    .rev-who strong { display: block; color: var(--navy); }
+    .rev-who span { color: var(--muted); font-size: 14.5px; }
+
+    .tour { background: var(--navy); color: #fff; }
+    .tour h2, .tour h3 { color: #fff; }
+    .tour-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+    .tour h2 { font-size: 40px; margin-bottom: 14px; }
+    .tour-lead { font-size: 18px; color: #e6f3fb; margin-bottom: 22px; }
+    .tour-info { list-style: none; display: grid; gap: 12px; margin-bottom: 24px; }
+    .tour-info li { display: flex; gap: 12px; align-items: baseline; }
+    .tour-info strong { min-width: 120px; color: var(--sky); }
+    .tour-info a { text-decoration: underline; text-underline-offset: 3px; }
+    .tour-photo img { width: 100%; border-radius: var(--radius); border: 5px solid rgba(255,255,255,0.25); }
+    .form-card { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 30px 28px; box-shadow: var(--shadow); }
+    .form-card h3 { color: var(--navy); font-size: 26px; margin-bottom: 4px; }
+    .form-sub { color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: 800; font-size: 15px; margin-bottom: 5px; color: var(--navy); }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #c9dcea; border-radius: 10px; font: inherit; font-size: 16px; background: #fff; }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-card .btn { width: 100%; margin-top: 4px; }
+    .form-note { text-align: center; margin-top: 12px; color: var(--muted); font-size: 15px; }
+    .confirm { display: none; margin-top: 14px; background: var(--sky-soft); border: 1px solid var(--sky); border-radius: 10px; padding: 12px 14px; color: var(--navy); font-weight: 700; }
+    .confirm.show { display: block; }
+
+    footer { background: var(--navy-deep); color: #dbe9f5; padding: 44px 0 26px; }
+    footer h4 { color: #fff; font-size: 17px; margin-bottom: 8px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .footer-logo { background: #fff; display: inline-block; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; }
+    .footer-logo img { height: 46px; width: auto; }
+    .preview-footnote { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13.5px; color: #a9c3da; }
+
+    .mobile-sticky { display: none; }
+
+    @media (max-width: 980px) {
+      nav { display: none; }
+      .hero-grid, .why-wrap, .tour-grid, .amen-wrap { grid-template-columns: 1fr; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .home-grid { grid-template-columns: repeat(2, 1fr); }
+      .rev-grid { grid-template-columns: 1fr; }
+      .svc-list { grid-template-columns: repeat(2, 1fr); }
+      .hero-photo-desktop { display: none; }
+      .hero-copy .hero-photo { display: block; margin: 22px 0 6px; order: -1; }
+      .hero-copy { display: flex; flex-direction: column; }
+      .hero-copy .eyebrow { order: -2; align-self: flex-start; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16.5px; padding-bottom: 84px; }
+      .container { padding: 0 18px; }
+      .topbar { display: none; }
+      .logo img { height: 38px; }
+      .logo { flex-shrink: 1; min-width: 0; }
+      .logo img { max-width: 100%; }
+      .nav-inner { padding-top: 8px; padding-bottom: 8px; gap: 10px; }
+      .nav-phone { display: none; }
+      .call-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; border-radius: 50%; background: var(--sky-soft); border: 1.5px solid var(--sky);
+        color: var(--navy); font-size: 20px;
+      }
+      .nav-actions .btn { padding: 10px 14px; font-size: 14px; }
+      .nav-actions { gap: 8px; }
+
+      .hero { padding: 26px 0 34px; }
+      .eyebrow { font-size: 12.5px; margin-bottom: 12px; }
+      .hero h1 { font-size: 33px; margin-bottom: 14px; }
+      .hero p.lead { font-size: 17px; }
+      .hero p.visit { margin-bottom: 4px; }
+      .hero-ctas { display: none; }
+      .hero-copy .hero-photo { margin: 4px -18px 18px; }
+      .hero-copy .hero-photo img { border-radius: 0; border-left: 0; border-right: 0; border-width: 0; aspect-ratio: 1093 / 781; }
+      .hero-badge { left: 18px; bottom: -14px; font-size: 13.5px; padding: 8px 14px; }
+
+      .band { margin-top: 0; padding: 18px 0; }
+      .band .since { font-size: 19px; }
+      .band ul { font-size: 15px; gap: 6px 16px; }
+
+      section { padding: 52px 0; }
+      .section-head { margin-bottom: 28px; }
+      .section-head h2, .why-copy h2 { font-size: 29px; }
+      .why-cards, .svc-grid, .home-grid, .svc-list { grid-template-columns: 1fr; gap: 16px; }
+      .home-grid { grid-template-columns: 1fr; }
+      .tour h2 { font-size: 31px; }
+      .tour-info strong { min-width: 96px; }
+      .form-card { padding: 22px 18px; }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+
+      .mobile-sticky {
+        display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,0.97); border-top: 1px solid var(--border);
+        box-shadow: 0 -6px 20px rgba(43, 79, 122, 0.12);
+      }
+      .mobile-sticky .btn { padding: 13px 6px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Main Office: 2690 Mary Lane Pl, Escondido, CA 92025</span>
+      <div class="topbar-right">
+        <span>Family owned and operated since 1995</span>
+        <a href="mailto:soscotty1020@yahoo.com">soscotty1020@yahoo.com</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Anne's Place Assisted Living"><img src="assets/logo.png" alt="Anne's Place Assisted Living logo" /></a>
+      <nav aria-label="Main">
+        <a href="#why">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="#homes">Our Communities</a>
+        <a href="#reviews">Testimonials</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+17605221989" class="nav-phone"><span aria-hidden="true">&#9742;</span><span>(760) 522-1989</span></a>
+        <a href="tel:+17605221989" class="call-icon" aria-label="Call (760) 522-1989">&#9742;</a>
+        <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Family Owned &amp; Operated Since 1995</span>
+          <h1>Caring for your loved ones like they're our own</h1>
+          <p class="lead">At Anne's Place Assisted Living, we offer compassionate, personalized senior care in a warm, homelike environment. Our experienced caregivers, specializing in dementia, Alzheimer's, frailty, and hospice care, provide exceptional support that prioritizes your loved one's comfort, dignity, and well-being.</p>
+          <div class="hero-photo">
+            <img src="assets/hero-caregivers.jpg" alt="Caregivers spending time with seniors at Anne's Place" />
+            <div class="hero-badge">Escondido &amp; San Diego</div>
+          </div>
+          <p class="visit" style="margin-top:26px;">Schedule a visit and experience the warmth of Anne's Place for yourself.</p>
+          <div class="hero-ctas">
+            <a href="#book-tour" class="btn btn-primary btn-lg">Schedule a Tour</a>
+            <a href="tel:+17605221989" class="btn btn-sky btn-lg">&#9742; Call Annie (760) 522-1989</a>
+          </div>
+        </div>
+        <div class="hero-photo hero-photo-desktop">
+          <img src="assets/hero-caregivers.jpg" alt="Caregivers spending time with seniors at Anne's Place" />
+          <div class="hero-badge">Escondido &amp; San Diego</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="container band-inner">
+        <div class="since">The Anne's Place Difference</div>
+        <ul>
+          <li>24/7 Care &amp; Supervision</li>
+          <li>Memory &amp; Hospice Care</li>
+          <li>Personalized Care Plans</li>
+          <li>Home-Like Atmosphere</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="why" id="why">
+      <div class="container">
+        <div class="why-wrap">
+          <div class="why-copy">
+            <div class="kicker">Life With Us</div>
+            <h2>More than just a care facility, it is a home.</h2>
+            <p>Since 1995, Anne's Place Assisted Living, located in Escondido and San Diego, has been more than just a care facility, it is a home. As a trusted, family-owned and -operated senior living community, we provide seniors with a safe, comfortable, and nurturing environment in which they are treated with dignity, compassion, and respect.</p>
+            <p>Our dedicated team of caregivers provides personalized, 24/7 care, tailored to each resident's unique needs. We assist with daily activities, manage care and medications, foster meaningful companionship, and offer a reassuring presence at every step of the way.</p>
+            <p>At Anne's Place, we go beyond caring for seniors. We celebrate their lives, honor their experiences, and create a supportive place where they can truly thrive.</p>
+          </div>
+          <div class="why-photos">
+            <img src="assets/life-with-us-2.jpg" alt="Caregivers playing chess and spending time with residents" />
+            <img src="assets/companionship.jpg" alt="A caregiver holding a resident's hand and sharing time together" />
+          </div>
+        </div>
+        <div class="why-cards">
+          <div class="why-card">
+            <h3>Home-Like Atmosphere</h3>
+            <p>We foster a cozy, inviting space where residents feel secure, relaxed, and truly at home.</p>
+          </div>
+          <div class="why-card">
+            <h3>Compassionate Care</h3>
+            <p>We approach each day with kindness, understanding, and a deep respect for each resident's individuality.</p>
+          </div>
+          <div class="why-card">
+            <h3>Skilled, Caring Team</h3>
+            <p>Our experienced team provides compassionate, expert care, always with the resident's well-being in mind.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Our Services</div>
+          <h2>Where compassion and personalized care feel like home</h2>
+          <p>At Anne's Place, we believe in providing more than just care. We create a home where every resident feels valued, safe, and supported.</p>
+        </div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <img src="assets/living-room-laughing.jpg" alt="Residents laughing together in a living room" />
+            <div class="svc-body">
+              <h3>Personalized Care Plans</h3>
+              <p>Every resident receives a tailored care plan designed around their preferences, medical needs, and lifestyle.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <img src="assets/caregiver-walker.jpg" alt="A caregiver helping a resident walk with a walker" />
+            <div class="svc-body">
+              <h3>Assistance with Daily Living</h3>
+              <p>Support with bathing, grooming, dressing, and mobility, promoting independence with help when needed.</p>
+            </div>
+          </div>
+          <div class="svc-card">
+            <img src="assets/care-team.jpg" alt="Care team members talking with residents" />
+            <div class="svc-body">
+              <h3>Specialized Memory &amp; Hospice Care</h3>
+              <p>Expert care for dementia, Alzheimer's, and frailty, with compassionate hospice support focused on dignity, comfort, and emotional well-being.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="svc-list">
+          <li><strong>24/7 Care &amp; Supervision</strong><span>Round-the-clock support in a secure, nurturing environment.</span></li>
+          <li><strong>Medication Management</strong><span>Safe administration and monitoring of medications.</span></li>
+          <li><strong>Nutritious Meal Preparation</strong><span>Fresh meals customized to dietary needs, served family-style.</span></li>
+          <li><strong>Housekeeping &amp; Laundry</strong><span>Regular cleaning and laundry for a fresh, comfortable home.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="homes" id="homes">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Our Communities</div>
+          <h2>Serving the heart of Escondido and the San Diego area</h2>
+        </div>
+        <div class="home-grid">
+          <div class="home-card">
+            <img src="assets/annes-place-ii.jpg" alt="Front of Anne's Place II" />
+            <div class="home-body">
+              <h3>Anne's Place II</h3>
+              <div class="addr">2690 Mary Lane Pl<br />Escondido, CA 92025</div>
+              <div class="tags"><span>ALW Approved</span><span>4 Hospice Waiver</span><span>6-Bed Facility</span></div>
+              <div class="lic">Lic. 374600949</div>
+            </div>
+          </div>
+          <div class="home-card">
+            <img src="assets/annes-place-iv.jpg" alt="Front of Anne's Place IV" />
+            <div class="home-body">
+              <h3>Anne's Place IV</h3>
+              <div class="addr">2870 Wanek Road<br />Escondido, CA 92027</div>
+              <div class="tags"><span>ALW Approved</span><span>10 Hospice Waiver</span><span>10 Bedridden</span><span>10-Bed Facility</span></div>
+              <div class="lic">Lic. 3746027129</div>
+            </div>
+          </div>
+          <div class="home-card">
+            <img src="assets/joy-and-jay.jpg" alt="Front of Joy &amp; Jay Home Care" />
+            <div class="home-body">
+              <h3>Joy &amp; Jay Home Care</h3>
+              <div class="addr">12946 Amaranth St.<br />San Diego, CA 92129</div>
+              <div class="tags"><span>4 Hospice Waiver</span><span>6-Bed Facility</span></div>
+              <div class="lic">Lic. 374601895</div>
+            </div>
+          </div>
+          <div class="home-card">
+            <img src="assets/elite-home.jpg" alt="Front of Affirmative's Elite Home" />
+            <div class="home-body">
+              <h3>Affirmative's Elite Home</h3>
+              <div class="addr">1729 Summit Dr.<br />Escondido, CA 92027</div>
+              <div class="tags"><span>5 Hospice Waiver</span><span>6-Bed Facility</span></div>
+              <div class="lic">Lic. 374604137</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Family Testimonials</div>
+          <h2>In their own words</h2>
+          <p>A few heartfelt testimonials from families at Anne's Place Assisted Living.</p>
+        </div>
+        <div class="rev-grid">
+          <div class="rev-card">
+            <blockquote>&ldquo;Annie is the best. My grandmother stayed here and instantly gained a new family. For over six years I watched as Annie and the nurses looked after my grandma with nothing but love and care. I'll always be grateful to Annie and Anne's Place.&rdquo;</blockquote>
+            <div class="rev-who"><strong>JJ</strong><span>Escondido, CA</span></div>
+          </div>
+          <div class="rev-card">
+            <blockquote>&ldquo;We were treated like family, and we are incredibly grateful for the care and support our Mom and Aunt received. I would not hesitate to bring another family member here or to recommend Anne's Place to a friend. Ana and her staff are simply the best at what they do, and their care is always heartfelt.&rdquo;</blockquote>
+            <div class="rev-who"><strong>Kasey Congleton</strong><span>Family testimonial</span></div>
+          </div>
+          <div class="rev-card">
+            <blockquote>&ldquo;My mother was a resident at Annie's Place for 6 1/2 years. She received excellent care. The staff is friendly and Annie is a good and caring person. She treated my mother like family and always took good care of her. She even had birthday parties for her.&rdquo;</blockquote>
+            <div class="rev-who"><strong>Nancy J.</strong><span>Escondido, CA</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour" id="book-tour">
+      <div class="container tour-grid">
+        <div>
+          <h2>Schedule a Tour</h2>
+          <p class="tour-lead">Ready to discover Anne's Place? See firsthand how our dedicated team provides the care and comfort your loved ones deserve. Schedule a tour today and take the first step toward a brighter, more fulfilling life for your family member.</p>
+          <ul class="tour-info">
+            <li><strong>Annie Osborne</strong><span>Licensee &middot; <a href="tel:+17605221989">(760) 522-1989</a></span></li>
+            <li><strong>DeeDee Doverte</strong><span>Administrator &middot; <a href="tel:+17606444888">(760) 644-4888</a></span></li>
+            <li><strong>Office</strong><a href="tel:+17602335878">(760) 233-5878</a></li>
+            <li><strong>Email</strong><a href="mailto:soscotty1020@yahoo.com">soscotty1020@yahoo.com</a></li>
+            <li><strong>Main Office</strong><span>2690 Mary Lane Pl, Escondido, CA 92025</span></li>
+          </ul>
+          <div class="tour-photo">
+            <img src="assets/life-with-us-1.jpg" alt="Caregivers caring for residents at Anne's Place" />
+          </div>
+        </div>
+        <div class="form-card">
+          <h3>Request a Tour</h3>
+          <p class="form-sub">Tell us a little about your family and we'll get back to you to set up a visit.</p>
+          <form id="tourForm">
+            <div class="field-row">
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+            </div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field-row">
+              <div class="field"><label for="who">Who needs care?</label>
+                <select id="who" name="who"><option>Parent</option><option>Spouse</option><option>Other family member</option><option>Myself</option></select>
+              </div>
+              <div class="field"><label for="care">Type of care</label>
+                <select id="care" name="care"><option>Assisted living</option><option>Memory care (dementia / Alzheimer's)</option><option>Hospice care</option><option>Not sure yet</option></select>
+              </div>
+            </div>
+            <div class="field"><label for="day">Preferred day for a visit</label><input id="day" name="day" type="text" placeholder="e.g. This Saturday morning" /></div>
+            <div class="field"><label for="msg">Anything we should know?</label><textarea id="msg" name="msg"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg">Schedule a Tour</button>
+            <p class="form-note">Prefer to talk? Call Annie at <a href="tel:+17605221989" style="color:var(--navy); font-weight:800;">(760) 522-1989</a></p>
+            <div class="confirm" id="confirmBox">Thanks! This is a preview form. On the live site, this request would go straight to Anne's Place.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="assets/logo.png" alt="Anne's Place Assisted Living logo" /></div>
+          <p>Caring for your loved ones like they're our own. Family owned and operated since 1995.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>
+            Annie Osborne, Licensee<br /><a href="tel:+17605221989">(760) 522-1989</a><br />
+            DeeDee Doverte, Administrator<br /><a href="tel:+17606444888">(760) 644-4888</a><br />
+            <a href="mailto:soscotty1020@yahoo.com">soscotty1020@yahoo.com</a>
+          </p>
+        </div>
+        <div>
+          <h4>Main Office</h4>
+          <p>2690 Mary Lane Pl<br />Escondido, CA 92025</p>
+        </div>
+      </div>
+      <div class="preview-footnote">Homepage preview prepared for Anne's Place Assisted Living using their own photos and publicly listed details from escondidoassistedliving.com.</div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:+17605221989" class="btn btn-outline">&#9742; Call Annie</a>
+    <a href="#book-tour" class="btn btn-primary">Schedule a Tour</a>
+  </div>
+
+  <script>
+    document.getElementById('tourForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('confirmBox').classList.add('show');
+    });
+  </script>
+</body>
+</html>
