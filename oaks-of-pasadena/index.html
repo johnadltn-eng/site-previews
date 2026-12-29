@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The Oaks of Pasadena | 55+ Independent Living and Assisted Living in Pasadena, CA</title>
+  <meta name="description" content="Discover spacious, maintenance-free independent living at The Oaks of Pasadena, a welcoming 55+ senior living community on 27 beautifully landscaped acres. Home to seniors since 1981." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--burgundy:#68333A;--dark:#4b252a;--gold:#E09900;--gold-text:#8a5b00;--cream:#faf5ec;--sand:#f1e7d8;--ink:#302727;--muted:#5d504e;--line:#e8dccb;--white:#fff;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:12px}
+    body{font-family:"Open Sans",Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.65}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.2;color:var(--burgundy)}
+    h2{font-size:clamp(30px,3.2vw,43px);margin-bottom:20px;letter-spacing:-.6px}
+    h3{font-size:23px;margin-bottom:12px}
+    p+p{margin-top:15px}
+    .container{width:min(1240px,calc(100% - 80px));margin:0 auto}
+    .topbar{background:var(--burgundy);color:#fff;font-size:13px;line-height:1.4}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
+    .brand img{width:198px;height:auto}
+    nav{display:flex;align-items:center;gap:25px;font-size:15px;font-weight:600}
+    nav a:hover,.text-link:hover{color:var(--gold-text)}
+    .header-actions{display:flex;align-items:center;gap:18px}
+    .phone{display:inline-flex;align-items:center;gap:8px;color:var(--burgundy);font-weight:700;font-size:15px;white-space:nowrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:6px;padding:12px 22px;font:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;white-space:nowrap;text-align:center}
+    .btn-primary{background:var(--burgundy);color:#fff}
+    .btn-primary:hover{background:var(--dark)}
+    .btn-gold{background:var(--gold);color:#2c2114}
+    .menu-toggle{display:none}
+    .eyebrow{font-size:13px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold-text);margin-bottom:16px}
+    .hero{background:var(--cream)}
+    .hero-inner{display:grid;grid-template-columns:1fr 1.04fr;gap:60px;align-items:center;padding:48px 0}
+    .hero h1{font-size:52px;letter-spacing:-1.4px;line-height:1.13;margin-bottom:24px}
+    .hero-copy>p:last-child{font-size:18px;color:var(--muted);max-width:520px}
+    .hero-photo img{width:100%;height:550px;object-fit:cover;object-position:50% 18%;border-radius:10px}
+    .hero-photo figcaption{display:none}
+    .facts{background:var(--burgundy);color:#fff;border-top:3px solid var(--gold)}
+    .facts .container{display:grid;grid-template-columns:repeat(4,1fr);padding:26px 0}
+    .fact{text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.22)}
+    .fact:last-child{border:0}
+    .fact strong{display:block;font-family:"Libre Baskerville",Georgia,serif;font-size:29px;font-weight:400;color:#f5c76b;line-height:1.25}
+    .fact span{font-size:14px}
+    section{padding:88px 0}
+    section.hero{padding:0}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .cover{width:100%;object-fit:cover;border-radius:10px}
+    .welcome-photo{height:440px}
+    .text-link{display:inline-block;margin-top:22px;color:var(--burgundy);font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:2px;font-size:15px}
+    .section-head{max-width:900px;margin-bottom:42px}
+    .section-head p{color:var(--muted)}
+    .cream{background:var(--cream)}
+    .living{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .card>img{width:100%;height:320px;object-fit:cover}
+    .card-body{padding:32px}
+    .list{list-style:none;margin-top:20px;display:grid;gap:10px}
+    .list li{position:relative;padding-left:24px;font-size:16px}
+    .list li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr 1fr;grid-template-rows:220px 220px;gap:16px;margin-top:34px}
+    .gallery figure{position:relative;overflow:hidden;border-radius:10px;background:var(--sand)}
+    .gallery .g-main{grid-row:1/3}
+    .gallery .g-pool{grid-column:3;grid-row:2}
+    .gallery img{width:100%;height:100%;object-fit:cover}
+    .gallery figcaption{position:absolute;inset:auto 0 0;padding:34px 18px 12px;background:linear-gradient(transparent,rgba(35,20,20,.78));color:#fff;font-size:15px;font-weight:600}
+    .amenities{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+    .amenities article{border-top:2px solid var(--gold);padding-top:22px}
+    .amenities p{color:var(--muted);font-size:16px}
+    .spotlight{background:var(--cream)}
+    .spotlight-photo{height:420px;object-position:center 35%}
+    blockquote{font-family:"Libre Baskerville",Georgia,serif;font-size:21px;line-height:1.55;color:var(--burgundy)}
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .testimonial{padding:32px;background:var(--cream);border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+    .testimonial blockquote{font-size:18px;line-height:1.65}
+    .testimonial figcaption{font-weight:700;color:var(--ink);font-size:15px}
+    .testimonial figcaption span{display:block;font-weight:400;color:var(--muted);font-size:13px}
+    .tour{background:var(--burgundy);color:#fff}
+    .tour h2{color:#fff}
+    .tour .eyebrow{color:#f5c76b}
+    .tour p{color:#f6ebe5}
+    .tour a{text-decoration:underline;text-underline-offset:3px;color:#fff}
+    .form{background:#fff;color:var(--ink);padding:34px;border-radius:10px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field.full{grid-column:1/-1}
+    label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+    input,select{width:100%;padding:12px 13px;border:1px solid #cfc0b1;border-radius:6px;font:inherit;font-size:16px;background:#fff;color:var(--ink);min-width:0}
+    input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    .form .btn{width:100%;margin-top:22px;padding:14px}
+    .form .form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+    .confirm{display:none;margin-top:14px;padding:12px;background:var(--cream);border-radius:6px;font-size:14px;color:var(--ink)!important}
+    .confirm.show{display:block}
+    footer{background:#f3ebe0;padding:55px 0 25px;font-size:15px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+    .footer-logo{background:#fff;display:inline-block;padding:8px 12px;border-radius:6px;margin-bottom:16px}
+    .footer-logo img{width:210px;height:auto}
+    footer h3{font-size:18px;margin-bottom:12px}
+    footer ul{list-style:none;display:grid;gap:6px}
+    footer a[href^="tel"],footer a[href^="mailto"]{overflow-wrap:anywhere}
+    .footer-bottom{margin-top:36px;padding-top:20px;border-top:1px solid #dfd1bf;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px}
+    .mobile-sticky{display:none}
+    @media(max-width:1120px){
+      .container{width:calc(100% - 48px)}
+      .header-inner{gap:14px}
+      nav{gap:15px;font-size:14px}
+      .brand img{width:165px}
+      .header-actions{gap:10px}
+      .hero-inner{gap:32px}
+      .hero h1{font-size:43px}
+    }
+    @media(max-width:899px){
+      .header-inner{flex-wrap:wrap;height:auto;min-height:80px;padding:12px 0}
+      nav{order:3;width:100%;flex-wrap:wrap}
+      .two,.hero-inner{gap:36px}
+    }
+    @media(max-width:768px){
+      body{font-size:16px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+      html{scroll-padding-bottom:90px}
+      .container{width:calc(100% - 40px)}
+      .topbar,.header-actions{display:none}
+      header{position:relative}
+      .header-inner{height:66px;min-height:66px;padding:0;flex-wrap:nowrap}
+      .brand img{width:151px}
+      .menu-toggle{display:block;border:1px solid #d9c9b9;background:#fff;color:var(--burgundy);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+      nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px 20px 20px;flex-direction:column;align-items:stretch;gap:0;z-index:20;border-bottom:1px solid var(--line)}
+      nav.open{display:flex}
+      nav a{padding:11px 0;border-bottom:1px solid var(--line)}
+      .hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:20px;width:100%;padding:20px 0 0}
+      .hero-copy{padding:0 20px}
+      .hero .eyebrow{font-size:11px;letter-spacing:1.3px;margin-bottom:8px}
+      .hero h1{font-size:31px;letter-spacing:-.7px;line-height:1.16;margin-bottom:12px}
+      .hero-copy>p:last-child{font-size:15px;line-height:1.5}
+      .hero-photo{width:100%}
+      .hero-photo img{width:100%;height:auto;aspect-ratio:3/2;border-radius:0;object-position:50% 12%}
+      .facts .container{grid-template-columns:1fr 1fr;padding:8px 0}
+      .fact{display:flex;align-items:center;gap:8px;text-align:left;border:0;padding:9px 0}
+      .fact strong{font-size:19px;white-space:nowrap}
+      .fact span{font-size:12px;line-height:1.25}
+      section{padding:54px 0}
+      section.hero{padding:0}
+      .two,.living,.amenities,.testimonials,.footer-grid,.fields{grid-template-columns:1fr}
+      .two{gap:28px}
+      .welcome-photo,.spotlight-photo{height:auto;aspect-ratio:4/3}
+      .spotlight-photo{object-position:center 15%}
+      .section-head{margin-bottom:26px}
+      .living{gap:22px}
+      .card>img{height:auto;aspect-ratio:16/10}
+      .card-body{padding:24px}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px;gap:10px;margin-top:24px}
+      .gallery .g-main{grid-column:1/-1;grid-row:1}
+      .gallery .g-hide{display:none}
+      .gallery .g-pool{grid-column:2;grid-row:2}
+      .gallery .g-pool-left{grid-column:1;grid-row:2}
+      .amenities{gap:24px}
+      .testimonial{padding:24px;gap:16px}
+      .testimonial blockquote{font-size:17px}
+      .form{padding:22px}
+      .footer-grid{gap:28px}
+      .footer-bottom{flex-direction:column;gap:8px}
+      .mobile-sticky{display:grid;grid-template-columns:.85fr 1.15fr;gap:10px;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(40,20,20,.08)}
+      .mobile-sticky .btn{padding:12px 8px}
+      .mobile-call{background:var(--cream);color:var(--burgundy);border-color:#d8c4b1}
+    }
+    @media(max-width:768px){.fact{flex-direction:column;align-items:flex-start;gap:0;padding:12px 4px}.fact strong{font-size:23px}.fact span{font-size:13px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>2954 E. Del Mar Blvd., Pasadena, CA 91107</span><span>Welcoming residents since 1981</span></div></div>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="The Oaks of Pasadena home"><img src="assets/logo.png" width="1173" height="489" alt="The Oaks of Pasadena, 45th anniversary. Not just to live, but to enjoy living!" /></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#about">About Us</a>
+        <a href="#living">Our Living</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#testimonials">Testimonials</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone" href="tel:+16263562600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(626) 356-2600</a>
+        <a class="btn btn-primary" href="#schedule-tour">Schedule a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">55+ Senior Living in Pasadena</p>
+          <h1>Not just to live,<br />but to enjoy living!</h1>
+          <p>Discover spacious, maintenance-free independent living at The Oaks of Pasadena, a welcoming 55+ senior living community situated on 27 beautifully landscaped acres.</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/hero-connie.jpg" width="1600" height="1271" alt="Resident Connie S. smiling on a bench in the gardens at The Oaks of Pasadena" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <div class="facts"><div class="container">
+      <div class="fact"><strong>1981</strong><span>Opened in Pasadena</span></div>
+      <div class="fact"><strong>27 acres</strong><span>Landscaped grounds</span></div>
+      <div class="fact"><strong>86</strong><span>Independent apartments</span></div>
+      <div class="fact"><strong>55+</strong><span>Welcoming community</span></div>
+    </div></div>
+
+    <section id="about">
+      <div class="container two">
+        <img class="cover welcome-photo" src="assets/grounds-walkway.jpg" width="1600" height="901" alt="Landscaped walking paths and grounds at The Oaks of Pasadena" loading="lazy" />
+        <div>
+          <p class="eyebrow">Welcome to The Oaks of Pasadena</p>
+          <h2>Come see what makes The Oaks feel like home.</h2>
+          <p>The Oaks of Pasadena opened its doors in 1981. Since then, we have provided unsurpassed service and amenities for adults age 55 and older who enjoy independent senior living in Pasadena. The Oaks features 86 well-equipped, spacious apartments ranging from studio to one- and two-bedroom units. We also have a separate assisted living home called The Retreat.</p>
+          <p>Both facilities are located on our beautiful 27-acre property that includes an arboretum, gardens, swimming pool and paved walking paths.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="living" class="cream">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Services &amp; Amenities</p>
+          <h2>Two places to call home.</h2>
+          <p>Both The Oaks of Pasadena and The Retreat are part of our commitment to meeting each resident’s needs with warmth, dignity, and care.</p>
+        </div>
+        <div class="living">
+          <article class="card">
+            <img src="assets/kitchen.jpg" width="1024" height="819" alt="Kitchen in an independent living apartment at The Oaks of Pasadena" loading="lazy" />
+            <div class="card-body">
+              <p class="eyebrow">86 apartments</p>
+              <h3>Independent Living</h3>
+              <p>Many residents “right-size” from a larger home when moving to The Oaks of Pasadena, embracing a more streamlined lifestyle without sacrificing space, comfort, or freedom.</p>
+              <ul class="list">
+                <li>Studio, one-bedroom, and two-bedroom apartments up to 1,480 sq. ft.</li>
+                <li>A private patio or balcony with every apartment</li>
+                <li>Weekly housekeeping and linen service</li>
+                <li>Complimentary local transportation and assigned underground parking</li>
+                <li>Pet-friendly living</li>
+              </ul>
+              <a class="text-link" href="https://www.oaksofpasadena.com/services-amenities/independent-living/">Learn more about Independent Living</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/retreat.jpg" width="1600" height="876" alt="The Retreat assisted living home next door to The Oaks of Pasadena" loading="lazy" />
+            <div class="card-body">
+              <p class="eyebrow">Right next door</p>
+              <h3>Assisted Living at The Retreat</h3>
+              <p>Licensed for just nine residents, The Retreat provides highly personalized care in a peaceful, home-like setting. Residents enjoy full access to the dining and other amenities offered at The Oaks.</p>
+              <ul class="list">
+                <li>24-hour trained staff</li>
+                <li>Assistance with bathing, grooming, dressing, mobility, and medications</li>
+                <li>Daily housekeeping and weekly laundry</li>
+                <li>Three nutritious meals daily, plus snacks anytime</li>
+                <li>Engaging daily activities and enrichment programs</li>
+              </ul>
+              <a class="text-link" href="https://www.oaksofpasadena.com/services-amenities/assisted-living/">Learn more about The Retreat</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="amenities">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Life at The Oaks</p>
+          <h2>Comfort, connection, and convenience.</h2>
+          <p>At The Oaks of Pasadena, we believe retirement should be filled with opportunities to stay active, pursue interests, make meaningful connections, and enjoy every season of life.</p>
+        </div>
+        <div class="amenities">
+          <article><h3>Fine Dining</h3><p>Our elegant restaurant-style dining room offers a variety of chef-prepared entrées and à la carte options for each meal.</p></article>
+          <article><h3>Serene Outdoor Living</h3><p>The Oaks of Pasadena is set on 27 lush acres featuring tranquil landscaped gardens, a majestic arboretum, and a meandering stream with a fish pond.</p></article>
+          <article><h3>Engaging Activities</h3><p>Our monthly calendar is filled with social, recreational, and educational events, from live music and art classes to museum excursions.</p></article>
+        </div>
+        <div class="gallery">
+          <figure class="g-main"><img src="assets/pond.jpg" width="1024" height="1446" style="object-position:center 30%" alt="Garden pond at The Oaks of Pasadena" loading="lazy" /><figcaption>The garden pond</figcaption></figure>
+          <figure class="g-pool-left"><img src="assets/library.jpg" width="1024" height="819" alt="Bookshelf in the library at The Oaks of Pasadena" loading="lazy" /><figcaption>The Oak Room library</figcaption></figure>
+          <figure class="g-hide"><img src="assets/entrance-detail.jpg" width="1600" height="729" alt="Ivy-covered entrance at The Oaks of Pasadena" loading="lazy" /><figcaption>Welcome to The Oaks</figcaption></figure>
+          <figure class="g-hide"><img src="assets/balcony.jpg" width="1600" height="900" alt="Apartment patio at The Oaks of Pasadena" loading="lazy" /><figcaption>Private patios and balconies</figcaption></figure>
+          <figure class="g-pool"><img src="assets/pool.jpg" width="1024" height="683" alt="Heated swimming pool surrounded by gardens" loading="lazy" /><figcaption>Heated pool and spa</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="spotlight">
+      <div class="container two">
+        <div>
+          <p class="eyebrow">Resident &amp; Employee Spotlight</p>
+          <h2>Meet Maria, a part of The Oaks family.</h2>
+          <p>Meet Maria, a beloved member of The Oaks family who has dedicated an incredible 32 years to our community. Joining us in her 30s, Maria has worn many hats over the years. She began her journey here at The Oaks as a housekeeper, worked briefly in the cafeteria at Las Encinas, then returned to The Oaks in her current role as our amazing laundress!</p>
+          <p>Our leadership team is led by Executive Director Wendy Rivas, who has over 20 years of dedicated service in healthcare and senior living. Community Liaison Steve Jennings guides prospective residents through personalized tours.</p>
+        </div>
+        <img class="cover spotlight-photo" src="assets/staff-maria.jpg" width="1600" height="1334" alt="Maria, a longtime member of The Oaks of Pasadena team" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Testimonials</p>
+          <h2>What our residents and families say.</h2>
+        </div>
+        <div class="testimonials">
+          <figure class="testimonial">
+            <blockquote>“The Oaks of Pasadena truly feels like home. The office staff and serving staff is extremely helpful as well as the concierge and the activities coordinator…I love it here!”</blockquote>
+            <figcaption>Bernice</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>“When you live at The Oaks, you are treated like royalty. The staff is incredibly friendly and helpful. The food is delicious. You also live in a wonderful park like setting. The grounds are green and spacious.”</blockquote>
+            <figcaption>Ron</figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>“We toured the grounds and when we got back in the car we said, “This is it. This is the place.” I knew we had found the right place for my mom.”</blockquote>
+            <figcaption>Kirsten <span>Family of a resident</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule-tour" class="tour">
+      <div class="container two">
+        <div>
+          <p class="eyebrow">Schedule a Tour</p>
+          <h2>We can’t wait to welcome you to The Oaks.</h2>
+          <p>Interested in learning more? We’d love to show you around and treat you to lunch while you visit!</p>
+          <p>For more information or to arrange a tour, please call <a href="tel:+16263562600">(626) 356-2600</a> or email us at <a href="mailto:info@pasadenaoaks.com">info@pasadenaoaks.com</a>.</p>
+          <p>The Retreat typically hosts open house events to protect the privacy and daily routines of its residents. Call or email us to learn more about The Retreat and its waitlist.</p>
+        </div>
+        <form class="form" id="tourForm">
+          <div class="fields">
+            <div class="field full"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+            <div class="field full"><label for="interest">Which are you interested in?</label>
+              <select id="interest" name="interest">
+                <option>The Oaks (independent living)</option>
+                <option>The Retreat (assisted living)</option>
+                <option>Both</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Schedule a Tour</button>
+          <p class="form-note">Preview form. No information is sent.</p>
+          <div class="confirm" id="confirmBox" role="status">Thanks! This is a preview form. On the finished site, this request would go to The Oaks of Pasadena.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><img src="assets/logo.png" width="1173" height="489" alt="The Oaks of Pasadena" loading="lazy" /></div>
+          <p>Not just to live, but to enjoy living!</p>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <ul>
+            <li><a href="tel:+16263562600">(626) 356-2600</a></li>
+            <li><a href="mailto:info@pasadenaoaks.com">info@pasadenaoaks.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visit Us</h3>
+          <p>2954 E. Del Mar Blvd.<br />Pasadena, CA 91107</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 The Oaks of Pasadena</span><span>Homepage preview prepared for The Oaks of Pasadena using their own photos and publicly listed details.</span></div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a href="tel:+16263562600" class="btn mobile-call">Call Us</a>
+    <a href="#schedule-tour" class="btn btn-primary">Schedule a Tour</a>
+  </div>
+
+  <script>
+    const toggle=document.querySelector('.menu-toggle');
+    const nav=document.getElementById('main-nav');
+    toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+    document.getElementById('tourForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('confirmBox').classList.add('show');});
+  </script>
+</body>
+</html>
