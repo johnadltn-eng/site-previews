@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lakeway Copperleaf Homestead Assisted Living | Lakeway, TX</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --olive:#5d7434;
+  --olive-dark:#3d4f20;
+  --olive-deep:#232f13;
+  --copper:#b87638;
+  --cream:#faf8f2;
+  --sage:#eef2e6;
+  --ink:#1f2818;
+  --muted:#4e5a44;
+  --line:#dce2d1;
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{overflow-x:hidden}body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:var(--white);font-size:16px;line-height:1.65}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* Top bar */
+.topbar{background:var(--olive-deep);color:#eef2e6;font-size:13.5px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px;flex-wrap:wrap}
+.topbar a:hover{text-decoration:underline}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(250,248,242,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:56px;width:auto;border-radius:6px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:'Lora',Georgia,serif;font-weight:700;font-size:17px;color:var(--olive-deep)}
+.brand-sub{font-size:12px;color:var(--muted);letter-spacing:.03em}
+nav{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:var(--olive-deep)}
+nav a:hover{color:var(--olive)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:14.5px;cursor:pointer;border:none;transition:background .18s,transform .15s}
+.btn-primary{background:var(--olive);color:var(--white)}
+.btn-primary:hover{background:var(--olive-dark)}
+.btn-outline{background:var(--white);color:var(--olive-deep);border:1.5px solid var(--olive)}
+.btn-outline:hover{background:var(--sage)}
+.btn-phone{background:var(--sage);color:var(--olive-deep);border:1px solid var(--line)}
+.btn-phone:hover{background:#e2ead4}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--cream) 0%,#f3f6ec 100%);padding:48px 0 60px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sage);color:var(--olive-dark);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:18px}
+h1{font-family:'Lora',Georgia,serif;font-size:46px;line-height:1.14;color:var(--olive-deep);margin-bottom:18px;font-weight:700}
+.hero-sub{font-size:17.5px;color:var(--muted);margin-bottom:26px;max-width:540px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px;border-top:1px solid var(--line)}
+.fact strong{display:block;font-family:'Lora',Georgia,serif;font-size:22px;color:var(--olive-dark)}
+.fact span{font-size:13px;color:var(--muted)}
+.hero-media{position:relative}
+.hero-photo-wrap{border-radius:16px;overflow:hidden;box-shadow:0 20px 44px rgba(35,47,19,.14);border:4px solid var(--white)}
+.hero-photo-wrap img{width:100%;height:440px;object-fit:cover;object-position:center center}
+.hero-badge{position:absolute;bottom:18px;left:18px;background:rgba(35,47,19,.9);color:var(--white);padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:600;backdrop-filter:blur(4px)}
+
+/* Sections */
+section{padding:68px 0}
+.section-alt{background:var(--cream)}
+.section-head{max-width:680px;margin-bottom:40px}
+.section-kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--copper);margin-bottom:8px}
+h2{font-family:'Lora',Georgia,serif;font-size:34px;line-height:1.2;color:var(--olive-deep);margin-bottom:12px}
+.section-lead{color:var(--muted);font-size:16.5px}
+
+/* Pillars */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-body{padding:22px}
+.card h3{font-family:'Lora',Georgia,serif;font-size:20px;color:var(--olive-deep);margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted)}
+
+/* Founders / Story */
+.story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.story-photo{border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(35,47,19,.12);border:4px solid var(--white)}
+.story-photo img{width:100%;height:420px;object-fit:cover;object-position:center 18%}
+.story-quote{background:var(--sage);border-left:4px solid var(--olive);padding:18px 20px;border-radius:0 10px 10px 0;margin:20px 0;font-style:italic;color:var(--olive-deep)}
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.hl-item{background:var(--white);border:1px solid var(--line);padding:12px 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--olive-deep)}
+
+/* Tour Form */
+.tour-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start;background:var(--olive-deep);color:var(--white);border-radius:20px;padding:44px}
+.tour-wrap h2{color:var(--white)}
+.tour-wrap p{color:#d9e2cd}
+.tour-list{list-style:none;margin-top:22px;display:grid;gap:12px;font-size:15px;color:#eef2e6}
+.tour-form{background:var(--white);color:var(--ink);padding:30px;border-radius:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:13.5px;font-weight:600;color:var(--olive-deep)}
+.field input,.field select,.field textarea{padding:11px 13px;border:1.5px solid #cbd5bc;border-radius:8px;font-family:inherit;font-size:15px;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--olive)}
+.tour-confirm{display:none;background:var(--sage);border:1.5px solid var(--olive);color:var(--olive-deep);padding:18px;border-radius:10px;margin-top:12px;font-weight:600}
+
+/* Footer */
+footer{background:#19220d;color:#cfd8c4;padding:44px 0;font-size:14.5px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer h4{color:var(--white);font-family:'Lora',Georgia,serif;margin-bottom:10px;font-size:17px}
+footer p{margin-bottom:6px}
+.footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#9ea992}
+
+/* Mobile Sticky Bar */
+.mobile-bar{display:none}
+
+@media (max-width:960px){
+  nav{display:none}
+  .hero-grid,.cards-3,.story-grid,.tour-wrap,.footer-grid{grid-template-columns:1fr}
+  h1{font-size:36px}
+  .hero-photo-wrap img{height:300px}
+}
+@media (max-width:768px){
+  .container{padding:0 18px}
+  .brand-text{display:none}
+  .brand img{height:48px}
+  .topbar{display:none}
+  .header-actions{display:none}
+  .nav{min-height:68px;justify-content:center}
+  .hero{padding:24px 0 36px}
+  .hero-grid{gap:24px}
+  .hero-media{order:-1}
+  .hero-photo-wrap img{height:230px;object-position:center center}
+  .hero-ctas{display:none}
+  h1{font-size:30px}
+  .hero-facts{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .fact strong{font-size:18px}
+  section{padding:44px 0}
+  .tour-wrap{padding:26px 20px}
+  .form-grid,.highlights{grid-template-columns:1fr}
+  footer{padding-bottom:100px}
+  .mobile-bar{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:10px;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:100;
+    background:var(--white);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(0,0,0,.1);
+  }
+  .mobile-bar a{padding:12px 10px;border-radius:8px;text-align:center;font-weight:700;font-size:14.5px}
+  .mb-call{background:var(--sage);color:var(--olive-deep);border:1px solid var(--line)}
+  .mb-tour{background:var(--olive);color:var(--white)}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="container">
+    <span>309 Copperleaf Road, Lakeway, TX 78734 &middot; Serving Lakeway, Bee Cave &amp; Lake Travis</span>
+    <span>Call us anytime: <a href="tel:+15127109898"><strong>(512) 710-9898</strong></a> &middot; <a href="mailto:info@lakewayseniorhome.com">info@lakewayseniorhome.com</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <img src="assets/logo.png" alt="Lakeway Copperleaf Homestead Assisted Living logo">
+      <div class="brand-text">
+        <span class="brand-name">Lakeway Copperleaf Homestead</span>
+        <span class="brand-sub">Boutique Assisted Living &middot; Lakeway, TX</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#founders">Our Story</a>
+      <a href="#tour">Schedule a Tour</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+15127109898" class="btn btn-phone">Call (512) 710-9898</a>
+      <a href="#tour" class="btn btn-primary">Schedule a Tour</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Boutique Residential Assisted Living &middot; Lakeway, TX</div>
+      <h1>Where the Best Care Meets the Best Life.</h1>
+      <p class="hero-sub">An intimate 7-bedroom residential assisted living home in the heart of Lakeway, combining attentive 3:1 care, chef-crafted four-course meals, and heartfelt daily connection.</p>
+      <div class="hero-ctas">
+        <a href="#tour" class="btn btn-primary">Schedule a Private Tour</a>
+        <a href="tel:+15127109898" class="btn btn-outline">Call (512) 710-9898</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><strong>7 Bedrooms</strong><span>Small, homelike setting</span></div>
+        <div class="fact"><strong>3:1 Ratio</strong><span>Individualized care</span></div>
+        <div class="fact"><strong>24/7 Support</strong><span>Immediate in-person care</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hero-photo-wrap">
+        <img src="assets/house-clean.jpg" alt="Lakeway Copperleaf Homestead Assisted Living residence in Lakeway, Texas">
+      </div>
+      <div class="hero-badge">309 Copperleaf Rd &middot; Lakeway, TX</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-kicker">Life at Copperleaf</div>
+      <h2>More than care — it's home, thoughtfully reimagined.</h2>
+      <p class="section-lead">Every part of daily life is designed to nourish the body, mind, and heart in a quiet residential neighborhood.</p>
+    </div>
+    <div class="cards-3">
+      <div class="card">
+        <img src="assets/dining.png" alt="Chef-crafted meal at Lakeway Copperleaf Homestead">
+        <div class="card-body">
+          <h3>Chef-Crafted Dining</h3>
+          <p>Four-course meals prepared by a culinary expert trained in a Michelin 3-star restaurant, featuring over 150 menu selections and resident-inspired dishes.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/puzzles.jpg" alt="Daily social and cognitive activities">
+        <div class="card-body">
+          <h3>Social &amp; Physical Wellness</h3>
+          <p>Daily activities led by our licensed clinical social worker and certified personal trainer — from tai chi, chair yoga, and light strength training to over 200 jigsaw puzzles and creative workshops.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/care.jpg" alt="Compassionate personalized senior care">
+        <div class="card-body">
+          <h3>Attentive Personal Care</h3>
+          <p>With just 7 bedrooms and a 3:1 resident-to-staff ratio, every resident is truly known, respected, and supported around the clock.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="founders" class="section-alt">
+  <div class="container story-grid">
+    <div class="story-photo">
+      <img src="assets/founders.webp" alt="Founders Yang Wang and Dennard McInnis">
+    </div>
+    <div>
+      <div class="section-kicker">Built from Love. Guided by Heart.</div>
+      <h2>Our mission began with family.</h2>
+      <div class="story-quote">"After our beloved mother endured preventable suffering in a large facility, we were inspired to create a small home where elders are truly seen, valued, and lovingly cared for."</div>
+      <p style="color:var(--muted);margin-bottom:14px;">Co-founder Dennard McInnis is a Licensed Clinical Social Worker and Certified Personal Trainer with over 20 years of experience (MSW, UT Austin). Alongside co-founder Yang Wang, he leads emotional wellness check-ins, therapeutic circles, and movement sessions tailored to every ability.</p>
+      <div class="highlights">
+        <div class="hl-item">Emotional wellness check-ins</div>
+        <div class="hl-item">Tai chi &amp; chair yoga</div>
+        <div class="hl-item">Small group workshops</div>
+        <div class="hl-item">Serving Lakeway, Bee Cave &amp; Lake Travis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="container">
+    <div class="tour-wrap">
+      <div>
+        <div class="section-kicker" style="color:#d9b37c;">Visit Our Home</div>
+        <h2>Schedule a private tour of Copperleaf Homestead.</h2>
+        <p style="margin-top:10px;">See the home in person, meet our team, and talk through what your loved one needs. Pick a day and time that works for your family.</p>
+        <ul class="tour-list">
+          <li><strong>Address:</strong> 309 Copperleaf Road, Lakeway, TX 78734</li>
+          <li><strong>Phone:</strong> <a href="tel:+15127109898" style="text-decoration:underline;">(512) 710-9898</a></li>
+          <li><strong>Email:</strong> <a href="mailto:info@lakewayseniorhome.com" style="text-decoration:underline;">info@lakewayseniorhome.com</a></li>
+        </ul>
+      </div>
+      <form class="tour-form" id="tourForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="tName">Your Name</label>
+            <input id="tName" type="text" required placeholder="Jane Smith">
+          </div>
+          <div class="field">
+            <label for="tContact">Phone or Email</label>
+            <input id="tContact" type="text" required placeholder="(512) 555-0199">
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tDay">Preferred Day</label>
+            <input id="tDay" type="date" required>
+          </div>
+          <div class="field">
+            <label for="tTime">Preferred Time</label>
+            <select id="tTime" required>
+              <option value="Morning (9:00 AM - 11:30 AM)">Morning (9:00 AM - 11:30 AM)</option>
+              <option value="Early Afternoon (12:00 PM - 2:30 PM)">Early Afternoon (12:00 PM - 2:30 PM)</option>
+              <option value="Late Afternoon (3:00 PM - 5:00 PM)">Late Afternoon (3:00 PM - 5:00 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tNotes">Optional Notes</label>
+          <textarea id="tNotes" rows="2" placeholder="Tell us a little about your loved one or any questions you have."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Request My Tour</button>
+        <div class="tour-confirm" id="tourConfirm">Thank you! Your tour request has been noted for this preview. To reach the home directly today, please call (512) 710-9898.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Lakeway Copperleaf Homestead</h4>
+        <p>A boutique 7-bedroom residential assisted living home serving seniors in Lakeway, Bee Cave, and the Lake Travis area.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>309 Copperleaf Road, Lakeway, TX 78734</p>
+        <p><a href="tel:+15127109898">(512) 710-9898</a></p>
+        <p><a href="mailto:info@lakewayseniorhome.com">info@lakewayseniorhome.com</a></p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="#experience">Life at Copperleaf</a></p>
+        <p><a href="#founders">Our Story</a></p>
+        <p><a href="#tour">Schedule a Tour</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">Homepage design preview for Lakeway Copperleaf Homestead Assisted Living.</div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:+15127109898" class="mb-call">Call (512) 710-9898</a>
+  <a href="#tour" class="mb-tour">Schedule a Tour</a>
+</div>
+
+<script>
+document.getElementById('tourForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('tourConfirm').style.display = 'block';
+});
+</script>
+</body>
+</html>
